@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha cadastral Garden Flamboyant</title>
+<meta name="claude:search" content="Ficha de cadastro de pessoa física para locação no residencial Garden Flamboyant, feita para preencher pelo celular. O candidato avança por etapas (dados pessoais, endereço, trabalho e renda, referências, moradia, garantia) e envia a ficha pronta pelo WhatsApp. Inclui escolha de garantia por fiador ou depósito caução, com campos próprios para cada uma. Parecida com um formulário de cadastro de inquilino ou ficha de locação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f6,#0c1714);--card:light-dark(#fff,#13221e);--ink:light-dark(#11201c,#e8f0ed);--mut:light-dark(#5b6d67,#9db1aa);--line:light-dark(#d7e1dd,#2a3d37);--green:#0f3d34;--teal:light-dark(#1f8a76,#4cc3a8);--acc:#e4572e;--err:light-dark(#c0392b,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--green);color:#fff;padding:22px 18px 64px;position:relative;overflow:hidden}
+header .in{max-width:640px;margin:0 auto;position:relative}
+.logo{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.logo b{font:600 34px Caveat,cursive;color:#7fd9c3;margin-bottom:-6px;padding-left:18px}
+.logo span{font:500 15px Outfit;letter-spacing:.32em}
+header h1{font-size:clamp(28px,7vw,40px);margin-top:22px}
+header p{margin:8px 0 0;color:#cfe6df;max-width:46ch}
+.petals{position:absolute;right:-40px;top:-34px;width:160px;opacity:.9}
+</style>
+<header>
+  <svg class="petals" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="#e4572e"><ellipse cx="120" cy="60" rx="34" ry="18" transform="rotate(-30 120 60)"/><ellipse cx="160" cy="95" rx="30" ry="16" transform="rotate(40 160 95)"/><ellipse cx="128" cy="118" rx="32" ry="17" transform="rotate(100 128 118)"/><ellipse cx="92" cy="96" rx="30" ry="16" transform="rotate(160 92 96)"/></g>
+    <ellipse cx="150" cy="40" rx="26" ry="14" fill="#f2a541" transform="rotate(20 150 40)"/>
+    <circle cx="126" cy="88" r="9" fill="#ffd166"/>
+    
+  </svg>
+  <div class="in">
+    <div class="logo" aria-label="Garden Flamboyant"><b>garden</b><span>FLAMBOYANT</span></div>
+    <h1>Ficha de cadastro</h1>
+    <p>Preencha pelo celular em uns 5 minutos. No final, você envia a ficha pronta pelo WhatsApp.</p>
+  </div>
+</header>
+
+<style>
+main{max-width:640px;margin:-44px auto 0;padding:0 12px 40px;position:relative}
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:var(--card);border-radius:14px;padding:10px;box-shadow:0 6px 20px #0002}
+.steps button{border:0;background:none;padding:4px 0 0;cursor:pointer;font-size:11px;color:var(--mut);text-align:center;min-height:44px}
+.steps button i{display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:6px}
+.steps button.done i{background:var(--teal)}.steps button.on i{background:var(--acc)}
+.steps button.on{color:var(--ink);font-weight:600}
+.steps button:disabled{cursor:default}
+@media(max-width:420px){.steps button span{display:none}.steps button.on span{display:inline}.steps{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.panel{background:var(--card);border-radius:16px;padding:20px 16px;margin-top:12px;box-shadow:0 2px 10px #0001}
+.panel h2{font-size:26px}.panel>p.sub{color:var(--mut);margin:6px 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px}
+.f{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}.f.h{grid-column:auto}
+@media(max-width:380px){.f.h{grid-column:1/-1}}
+.f>label,.f>.lb{font-size:14px;font-weight:600}
+.f>label em,.f>.lb em{color:var(--acc);font-style:normal}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent)}
+.f.bad input,.f.bad select,.f.bad textarea{border-color:var(--err)}
+.f .msg{font-size:13px;color:var(--err);display:none}.f.bad .msg{display:block}
+.f .hint{font-size:13px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px}
+.chips input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.f.bad .chips span{border-color:var(--err)}
+.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.big span{flex-direction:column;align-items:flex-start;border-radius:14px;padding:14px;width:100%;gap:2px}
+.big span small{font-size:13px;opacity:.8;font-weight:400}
+.big span strong{font:600 18px Outfit}
+.sec{grid-column:1/-1;font:600 17px Outfit;margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
+.note{grid-column:1/-1;background:color-mix(in srgb,var(--acc) 10%,transparent);border-left:4px solid var(--acc);padding:10px 12px;border-radius:8px;font-size:14px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--green)}
+.nav{display:flex;gap:10px;margin-top:22px}
+.nav button,.btn{flex:1;min-height:52px;border-radius:12px;border:0;font:600 17px Outfit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:0 16px}
+.back{background:none;border:1.5px solid var(--line)!important;color:var(--ink)}
+.next,.wa{background:var(--acc);color:#fff}
+.copy{background:var(--green);color:#fff}
+.sum{display:grid;gap:12px}
+.sum section{border:1px solid var(--line);border-radius:12px;padding:12px}
+.sum h3{font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.sum h3 button{border:0;background:none;color:var(--teal);font:600 14px Inter;min-height:44px;cursor:pointer}
+.sum dl{margin:6px 0 0;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 10px;font-size:14px}
+.sum dt{color:var(--mut)}.sum dd{margin:0;overflow-wrap:anywhere}
+.docs{margin:0;padding-left:20px;font-size:15px}
+.ok{font-size:14px;color:var(--teal);text-align:center;min-height:20px;margin-top:8px}
+footer{text-align:center;font-size:13px;color:var(--mut);padding:0 16px 30px}
+</style>
+<main>
+  <nav class="steps" id="steps" aria-label="Etapas"></nav>
+  <form class="panel" id="form" novalidate autocomplete="on"></form>
+</main>
+<footer>Seus dados são usados só para a análise desta locação. Rascunho salvo neste aparelho enquanto você preenche.</footer>
+
+<script>
+{
+const WA='5562984888100'; // número que recebe as fichas
+const KEY='garden-ficha-v1';
+const casado=s=>s.civil==='Casado(a)'||s.civil==='União estável';
+const fiador=s=>s.gar==='Fiador';
+const caucao=s=>s.gar==='Depósito caução';
+const fCasado=s=>fiador(s)&&(s.fcivil==='Casado(a)'||s.fcivil==='União estável');
+const UF=['GO','DF','MG','MT','MS','TO','BA','SP','RJ','PR','SC','RS','ES','PA','AM','MA','PI','CE','RN','PB','PE','AL','SE','RO','AC','AP','RR'];
+
+const STEPS=[
+{k:'Você',t:'Seus dados',s:'Quem vai assinar o contrato.',f:[
+ ['nome','Nome completo','text',{req:1,ac:'name'}],
+ ['cpf','CPF','cpf',{req:1,h:1}],
+ ['nasc','Data de nascimento','date',{req:1,h:1}],
+ ['rg','RG','text',{h:1,im:'numeric'}],
+ ['rgorg','Órgão emissor / UF','text',{h:1,ph:'SSP/GO'}],
+ ['natural','Naturalidade','text',{ph:'Cidade / UF'}],
+ ['mae','Nome da mãe','text',{req:1}],
+ ['cel','Celular / WhatsApp','tel',{req:1,h:1,ac:'tel'}],
+ ['email','E-mail','email',{req:1,h:1,ac:'email'}],
+ ['civil','Estado civil','chips',{req:1,o:['Solteiro(a)','Casado(a)','União estável','Divorciado(a)','Viúvo(a)']}],
+ ['_c','Cônjuge / companheiro(a)','sec',{w:casado}],
+ ['conj','Nome do cônjuge','text',{req:1,w:casado}],
+ ['conjcpf','CPF do cônjuge','cpf',{req:1,h:1,w:casado}],
+ ['conjcel','Celular do cônjuge','tel',{h:1,w:casado}],
+ ['conjrenda','Renda mensal do cônjuge','money',{w:casado,hint:'Se compõe a renda da família, ajuda na aprovação.'}]
+]},
+{k:'Endereço',t:'Onde você mora hoje',s:'Endereço residencial atual.',f:[
+ ['cep','CEP','cep',{req:1,h:1}],
+ ['uf','UF','select',{req:1,h:1,o:UF}],
+ ['rua','Rua / avenida','text',{req:1,ac:'address-line1'}],
+ ['num','Número','text',{req:1,h:1,im:'numeric'}],
+ ['compl','Complemento','text',{h:1,ph:'Qd, Lt, Apto'}],
+ ['bairro','Bairro','text',{req:1,h:1}],
+ ['cidade','Cidade','text',{req:1,h:1,ac:'address-level2'}],
+ ['tempo','Tempo nesse endereço','select',{h:1,o:['Menos de 1 ano','1 a 2 anos','3 a 5 anos','Mais de 5 anos']}],
+ ['mora','Você mora em imóvel','select',{h:1,o:['Alugado','Próprio','De familiares','Outro']}],
+ ['alugatual','Aluguel que paga hoje','money',{w:s=>s.mora==='Alugado'}],
+ ['fone2','Outro telefone (opcional)','tel',{}]
+]},
+{k:'Renda',t:'Trabalho e renda',s:'Para a análise de crédito.',f:[
+ ['vinc','Vínculo','chips',{req:1,o:['CLT','Servidor público','Autônomo / liberal','Empresário','Aposentado','Outro']}],
+ ['emp','Empresa onde trabalha','text',{req:1,w:s=>s.vinc!=='Aposentado'&&s.vinc!=='Autônomo / liberal'}],
+ ['empfone','Telefone da empresa','tel',{h:1,w:s=>s.vinc!=='Aposentado'&&s.vinc!=='Autônomo / liberal'}],
+ ['adm','Data de admissão / início','date',{h:1,w:s=>s.vinc!=='Aposentado'}],
+ ['cargo','Ocupação / cargo','text',{req:1}],
+ ['renda','Renda mensal bruta','money',{req:1,h:1}],
+ ['outras','Outras rendas (valor)','money',{h:1}],
+ ['outrasorig','Origem das outras rendas','text',{ph:'Ex.: aluguel, pensão, freelas',w:s=>!!s.outras}]
+]},
+{k:'Referências',t:'Referências',s:'Uma bancária, uma pessoal e uma comercial.',f:[
+ ['_b','Referência bancária','sec',{}],
+ ['banco','Banco','text',{req:1,ph:'Ex.: Itaú, Nubank, Sicoob'}],
+ ['ag','Agência','text',{h:1,im:'numeric'}],
+ ['conta','Conta','text',{h:1,im:'numeric'}],
+ ['desde','Cliente desde','text',{h:1,ph:'Ano',im:'numeric'}],
+ ['_p1','Referência pessoal','sec',{}],
+ ['r1nome','Nome','text',{req:1}],
+ ['r1cel','Celular','tel',{req:1,h:1}],
+ ['r1rel','Relação','text',{req:1,h:1,ph:'Irmão, amigo, chefe…'}],
+ ['_n','','note',{txt:'Prefira alguém que não vá morar com você.'}],
+ ['_p2','Referência comercial','sec',{}],
+ ['rcnome','Empresa / loja','text',{req:1,ph:'Ex.: loja onde compra a prazo, antigo locador'}],
+ ['rccont','Pessoa de contato','text',{h:1}],
+ ['rcfone','Telefone','tel',{req:1,h:1}]
+]},
+{k:'Moradia',t:'Sobre a moradia',s:'Ajuda a preparar a unidade e o acesso à garagem.',f:[
+ ['unid','Unidade de interesse','text',{h:1,ph:'Ex.: Apto 203'}],
+ ['entrada','Previsão de mudança','date',{h:1}],
+ ['pessoas','Quantas pessoas vão morar','select',{req:1,h:1,o:['1','2','3','4','5','6 ou mais']}],
+ ['quem','Quem vai morar com você','textarea',{ph:'Nome e parentesco de cada um',w:s=>s.pessoas&&s.pessoas!=='1'}],
+ ['pet','Tem pet?','chips',{req:1,o:['Sim','Não']}],
+ ['petq','Qual / quantos','text',{h:1,ph:'Ex.: 1 cachorro',w:s=>s.pet==='Sim'}],
+ ['petp','Porte','select',{h:1,o:['Pequeno','Médio','Grande'],w:s=>s.pet==='Sim'}],
+ ['veic','Tem veículo?','chips',{req:1,o:['Sim','Não']}],
+ ['marca','Marca','text',{h:1,w:s=>s.veic==='Sim'}],
+ ['modelo','Modelo','text',{h:1,w:s=>s.veic==='Sim'}]
+]},
+{k:'Garantia',t:'Garantia do contrato',s:'Escolha uma opção.',f:[
+ ['gar','','big',{req:1,o:[['Fiador','Indico um fiador','Pessoa com renda e imóvel próprio'],['Depósito caução','Pago caução','Valor em dinheiro, devolvido no fim']]}],
+ ['_f','Dados do fiador','sec',{w:fiador}],
+ ['fnome','Nome completo do fiador','text',{req:1,w:fiador}],
+ ['fcpf','CPF','cpf',{req:1,h:1,w:fiador}],
+ ['fcel','Celular / WhatsApp','tel',{req:1,h:1,w:fiador}],
+ ['femail','E-mail','email',{h:1,w:fiador}],
+ ['frel','Relação com você','text',{h:1,ph:'Pai, tio, amigo…',w:fiador}],
+ ['fcargo','Ocupação','text',{h:1,w:fiador}],
+ ['frenda','Renda mensal','money',{req:1,h:1,w:fiador}],
+ ['fcivil','Estado civil do fiador','chips',{req:1,o:['Solteiro(a)','Casado(a)','União estável','Divorciado(a)','Viúvo(a)'],w:fiador}],
+ ['fconj','Nome do cônjuge do fiador','text',{req:1,w:fCasado,hint:'O cônjuge também assina a fiança.'}],
+ ['fimovel','Tem imóvel próprio quitado?','chips',{req:1,o:['Sim, em Goiânia/região','Sim, em outra cidade','Não'],w:fiador}],
+ ['fimend','Endereço do imóvel','text',{req:1,w:s=>fiador(s)&&s.fimovel&&s.fimovel!=='Não'}],
+ ['_fn','','note',{w:fiador,txt:'Vamos falar com o fiador para confirmar os dados e pedir os documentos dele.'}],
+ ['_k','Depósito caução','sec',{w:caucao}],
+ ['cmeses','Valor da caução','chips',{req:1,o:['1 aluguel','2 aluguéis','3 aluguéis'],w:caucao}],
+ ['_kn','','note',{w:caucao,txt:'A caução é paga no ato da entrega das chaves. Por lei, a caução em dinheiro é de no máximo 3 aluguéis. O valor fica guardado e volta para você no fim do contrato, descontados eventuais débitos ou danos.'}]
+]},
+{k:'Enviar',t:'Revise e envie',s:'Confira tudo. Toque em “Editar” para corrigir.',f:[]}
+];
+
+// ---------- estado
+let S={step:0,v:{},max:0};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.v)S=d}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vis=o=>!o.w||o.w(S.v);
+
+// ---------- máscaras e validação
+const dig=x=>x.replace(/\D/g,'');
+const M={
+ cpf:x=>{x=dig(x).slice(0,11);return x.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2')},
+ tel:x=>{x=dig(x).slice(0,11);if(x.length<3)return x;const p=x.length>10?5:4;return'('+x.slice(0,2)+') '+x.slice(2,2+p)+(x.length>2+p?'-'+x.slice(2+p):'')},
+ cep:x=>{x=dig(x).slice(0,8);return x.length>5?x.slice(0,5)+'-'+x.slice(5):x},
+ money:x=>{x=dig(x).slice(0,10);if(!x)return'';return'R$ '+(Number(x)/100).toLocaleString('pt-BR',{minimumFractionDigits:2})}
+};
+const cpfOk=c=>{c=dig(c);if(c.length!==11||/^(\d)\1+$/.test(c))return false;for(let t=9;t<11;t++){let s=0;for(let i=0;i<t;i++)s+=c[i]*(t+1-i);if(((s*10)%11)%10!=c[t])return false}return true};
+const check=(id,ty,o)=>{
+ const v=(S.v[id]||'').trim();
+ if(!v)return o.req?'Campo obrigatório':'';
+ if(ty==='cpf'&&!cpfOk(v))return'CPF inválido — confira os números';
+ if(ty==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return'E-mail inválido';
+ if(ty==='tel'&&dig(v).length<10)return'Telefone incompleto';
+ if(ty==='cep'&&dig(v).length!==8)return'CEP incompleto';
+ return'';
+};
+
+// ---------- render
+const stepsEl=document.getElementById('steps'),form=document.getElementById('form');
+function field([id,lb,ty,o]){
+ const req=o.req&&ty!=='sec'?' <em>*</em>':'';
+ const cls='f'+(o.h?' h':'');
+ const w=` data-id="${id}"${vis(o)?'':' hidden'}`;
+ if(ty==='sec')return`<div class="sec"${w}>${esc(lb)}</div>`;
+ if(ty==='note')return`<div class="note"${w}>${esc(o.txt)}</div>`;
+ const val=esc(S.v[id]||''),hint=o.hint?`<span class="hint">${esc(o.hint)}</span>`:'',msg=`<span class="msg" id="${id}-m"></span>`;
+ if(ty==='chips'||ty==='big'){
+  const ops=o.o.map((x,i)=>{const[v,a,b]=Array.isArray(x)?x:[x];return`<label><input type="radio" name="${id}" id="${id}-${i}" value="${esc(v)}"${S.v[id]===v?' checked':''}><span>${b?`<strong>${esc(a)}</strong><small>${esc(b)}</small>`:esc(v)}</span></label>`}).join('');
+  return`<div class="${cls}"${w} role="radiogroup" aria-label="${esc(lb||id)}">${lb?`<span class="lb">${esc(lb)}${req}</span>`:''}<div class="chips${ty==='big'?' big':''}">${ops}</div>${hint}${msg}</div>`;
+ }
+ let inp;
+ const ph=o.ph?` placeholder="${esc(o.ph)}"`:'',ac=o.ac?` autocomplete="${o.ac}"`:'';
+ if(ty==='select')inp=`<select id="${id}" name="${id}"><option value="">Selecione</option>${o.o.map(x=>`<option${S.v[id]===x?' selected':''}>${esc(x)}</option>`).join('')}</select>`;
+ else if(ty==='textarea')inp=`<textarea id="${id}" name="${id}"${ph}>${val}</textarea>`;
+ else{
+  const t={cpf:'text',cep:'text',money:'text',tel:'tel',email:'email',date:'date'}[ty]||'text';
+  const im={cpf:'numeric',cep:'numeric',money:'numeric',tel:'tel'}[ty]||o.im;
+  inp=`<input id="${id}" name="${id}" type="${t}"${im?` inputmode="${im}"`:''}${ph}${ac} value="${val}"${o.up?' style="text-transform:uppercase"':''}>`;
+ }
+ return`<div class="${cls}"${w}><label for="${id}">${esc(lb)}${req}</label>${inp}${hint}${msg}</div>`;
+}
+
+function render(){
+ stepsEl.innerHTML=STEPS.map((s,i)=>`<button type="button" data-go="${i}" class="${i===S.step?'on':i<=S.max?'done':''}"${i>S.max?' disabled':''} aria-current="${i===S.step?'step':'false'}"><i></i><span>${s.k}</span></button>`).join('');
+ const st=STEPS[S.step];
+ const last=S.step===STEPS.length-1;
+ form.innerHTML=`<h2>${st.t}</h2><p class="sub">${st.s}</p>`+(last?summary():`<div class="grid">${st.f.map(field).join('')}</div>`)+
+  `<div class="nav">${S.step?'<button type="button" class="back" id="back">Voltar</button>':''}${last?'':'<button type="submit" class="next">Continuar</button>'}</div>`;
+ save();
+}
+
+function refresh(){ // mostra/esconde condicionais sem reconstruir
+ for(const f of STEPS[S.step].f){const el=form.querySelector(`[data-id="${f[0]}"]`);if(el)el.hidden=!vis(f[3])}
+}
+
+const fmtDate=d=>{if(!/^\d{4}-\d\d-\d\d$/.test(d))return d;const[y,m,a]=d.split('-');return`${a}/${m}/${y}`};
+function rows(st){
+ return st.f.filter(([id,,ty,o])=>!['sec','note'].includes(ty)&&vis(o)&&S.v[id]).map(([id,lb,ty])=>[lb||'Opção',ty==='date'?fmtDate(S.v[id]):ty==='text'&&id==='placa'?S.v[id].toUpperCase():S.v[id]]);
+}
+function text(){
+ let t='*FICHA DE CADASTRO — GARDEN FLAMBOYANT*\n';
+ STEPS.slice(0,-1).forEach(st=>{const r=rows(st);if(r.length)t+=`\n*${st.t.toUpperCase()}*\n`+r.map(([a,b])=>`${a}: ${b}`).join('\n')+'\n'});
+ t+=`\n✔ Declaro que as informações são verdadeiras e autorizo a consulta cadastral para análise da locação.\nEnviado em ${new Date().toLocaleString('pt-BR')}`;
+ return t;
+}
+function summary(){
+ const secs=STEPS.slice(0,-1).map((st,i)=>{const r=rows(st);return`<section><h3>${st.t}<button type="button" data-go="${i}">Editar</button></h3><dl>${r.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')||'<dd>—</dd>'}</dl></section>`}).join('');
+ const docs=['RG e CPF (ou CNH)','Comprovante de endereço atual','Comprovante de renda: 3 últimos holerites, extratos ou pró-labore'];
+ if(casado(S.v))docs.push('RG/CPF do cônjuge e certidão de casamento');
+ if(fiador(S.v))docs.push('Do fiador: RG/CPF, comprovante de renda e de endereço, e matrícula atualizada do imóvel');
+ return`<div class="sum">${secs}
+ <section><h3>Documentos para mandar depois</h3><ul class="docs">${docs.map(d=>`<li>${esc(d)}</li>`).join('')}</ul><p class="hint" style="font-size:13px;color:var(--mut);margin:8px 0 0">Pode mandar foto ou PDF na mesma conversa do WhatsApp.</p></section>
+ <label class="check"><input type="checkbox" id="aceite"${S.v.aceite?' checked':''}><span>Declaro que as informações são verdadeiras e autorizo a consulta do meu CPF (e do fiador, se houver) em órgãos de proteção ao crédito, só para análise desta locação.</span></label>
+ <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+ <button type="button" class="btn copy" id="copy">Copiar ficha</button>
+ <p class="ok" id="ok" aria-live="polite"></p></div>`;
+}
+
+function validate(){
+ let first=null;
+ for(const[id,,ty,o]of STEPS[S.step].f){
+  if(['sec','note'].includes(ty)||!vis(o))continue;
+  const e=check(id,ty,o),box=form.querySelector(`[data-id="${id}"]`);
+  box.classList.toggle('bad',!!e);box.querySelector('.msg').textContent=e;
+  if(e&&!first)first=box;
+ }
+ if(first){first.scrollIntoView({behavior:'smooth',block:'center'});first.querySelector('input,select,textarea')?.focus({preventScroll:true})}
+ return!first;
+}
+function go(i){S.step=i;S.max=Math.max(S.max,i);render();scrollTo({top:0,behavior:'smooth'})}
+
+// ---------- eventos
+form.addEventListener('input',e=>{
+ const el=e.target;if(!el.name&&el.id!=='aceite')return;
+ if(el.id==='aceite'){S.v.aceite=el.checked;save();return}
+ const def=STEPS[S.step].f.find(f=>f[0]===el.name);if(!def)return;
+ const ty=def[2];
+ if(M[ty]){const nv=M[ty](el.value);if(nv!==el.value){el.value=nv;try{el.setSelectionRange(nv.length,nv.length)}catch(_){}}}
+ S.v[el.name]=el.value;
+ const box=el.closest('.f');if(box?.classList.contains('bad')&&!check(el.name,ty,def[3])){box.classList.remove('bad')}
+ refresh();save();
+});
+form.addEventListener('change',e=>{if(e.target.type==='radio'){S.v[e.target.name]=e.target.value;refresh();save()}});
+form.addEventListener('submit',e=>{e.preventDefault();if(validate())go(S.step+1)});
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g&&!g.disabled){go(+g.dataset.go);return}
+ if(e.target.id==='back'){go(S.step-1);return}
+ const ok=document.getElementById('ok');
+ if(e.target.closest('#wa')){
+  if(!S.v.aceite){e.preventDefault();ok.style.color='var(--err)';ok.textContent='Marque a declaração acima para enviar.';return}
+  e.target.closest('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(text());
+  ok.style.color='';ok.textContent='Abrindo o WhatsApp… depois é só tocar em enviar.';
+ }
+ if(e.target.id==='copy'){
+  if(!S.v.aceite){ok.style.color='var(--err)';ok.textContent='Marque a declaração acima primeiro.';return}
+  navigator.clipboard.writeText(text()).then(()=>{ok.style.color='';ok.textContent='Ficha copiada. Cole no WhatsApp ou no e-mail.'},()=>{ok.style.color='var(--err)';ok.textContent='Não deu para copiar neste aparelho. Use o botão do WhatsApp.'});
+ }
+});
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>S);
+render();
+h?.ready?.(d=>{if(d&&d.v){S=d;render()}});
+}
+</script>
+</body>
+</html>
