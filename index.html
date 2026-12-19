@@ -51,6 +51,7 @@ main{max-width:640px;margin:-44px auto 0;padding:0 12px 40px;position:relative}
 .steps button.done i{background:var(--teal)}.steps button.on i{background:var(--acc)}
 .steps button.on{color:var(--ink);font-weight:600}
 .steps button:disabled{cursor:default}
+.steps[hidden]{display:none}
 @media(max-width:420px){.steps button span{display:none}.steps button.on span{display:inline}.steps{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .panel{background:var(--card);border-radius:16px;padding:20px 16px;margin-top:12px;box-shadow:0 2px 10px #0001}
 .panel h2{font-size:26px}.panel>p.sub{color:var(--mut);margin:6px 0 18px}
@@ -85,6 +86,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none;bo
 .back{background:none;border:1.5px solid var(--line)!important;color:var(--ink)}
 .next,.wa{background:var(--acc);color:#fff}
 .copy{background:var(--green);color:#fff}
+.sum .copy[hidden]{display:none}
 .sum{display:grid;gap:12px}
 .sum section{border:1px solid var(--line);border-radius:12px;padding:12px}
 .sum h3{font-size:16px;display:flex;justify-content:space-between;align-items:center}
@@ -254,6 +256,7 @@ function field([id,lb,ty,o]){
 }
 
 function render(){
+ stepsEl.hidden=false;
  stepsEl.innerHTML=STEPS.map((s,i)=>`<button type="button" data-go="${i}" class="${i===S.step?'on':i<=S.max?'done':''}"${i>S.max?' disabled':''} aria-current="${i===S.step?'step':'false'}"><i></i><span>${s.k}</span></button>`).join('');
  const st=STEPS[S.step];
  const last=S.step===STEPS.length-1;
@@ -286,7 +289,8 @@ function summary(){
  <label class="check"><input type="checkbox" id="aceite"${S.v.aceite?' checked':''}><span>Declaro que as informações são verdadeiras e autorizo a consulta do meu CPF (e do fiador, se houver) em órgãos de proteção ao crédito, só para análise desta locação.</span></label>
  <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
  <button type="button" class="btn copy" id="copy">Copiar ficha</button>
- <p class="ok" id="ok" aria-live="polite"></p></div>`;
+ <p class="ok" id="ok" aria-live="polite"></p>
+ <button type="button" class="btn copy" id="fim" hidden>Concluir e fechar</button></div>`;
 }
 
 function validate(){
@@ -299,6 +303,13 @@ function validate(){
  }
  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});first.querySelector('input,select,textarea')?.focus({preventScroll:true})}
  return!first;
+}
+function done(){
+ S={step:0,v:{},max:0};try{localStorage.removeItem(KEY)}catch(_){}
+ stepsEl.hidden=true;
+ form.innerHTML=`<h2>Ficha enviada!</h2><p class="sub">Obrigado. Agora é só mandar os documentos na mesma conversa do WhatsApp.</p><p style="margin:0 0 22px">Seus dados foram apagados deste aparelho. Você já pode fechar esta página.</p><button type="button" class="btn back" id="nova" style="width:100%">Preencher outra ficha</button>`;
+ scrollTo({top:0,behavior:'smooth'});
+ try{window.close()}catch(_){}
 }
 function go(i){S.step=i;S.max=Math.max(S.max,i);render();scrollTo({top:0,behavior:'smooth'})}
 
@@ -323,10 +334,13 @@ document.addEventListener('click',e=>{
   if(!S.v.aceite){e.preventDefault();ok.style.color='var(--err)';ok.textContent='Marque a declaração acima para enviar.';return}
   e.target.closest('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(text());
   ok.style.color='';ok.textContent='Abrindo o WhatsApp… depois é só tocar em enviar.';
+  document.getElementById('fim').hidden=false;
  }
+ if(e.target.id==='fim'){done();return}
+ if(e.target.id==='nova'){render();return}
  if(e.target.id==='copy'){
   if(!S.v.aceite){ok.style.color='var(--err)';ok.textContent='Marque a declaração acima primeiro.';return}
-  navigator.clipboard.writeText(text()).then(()=>{ok.style.color='';ok.textContent='Ficha copiada. Cole no WhatsApp ou no e-mail.'},()=>{ok.style.color='var(--err)';ok.textContent='Não deu para copiar neste aparelho. Use o botão do WhatsApp.'});
+  navigator.clipboard.writeText(text()).then(()=>{ok.style.color='';ok.textContent='Ficha copiada. Cole no WhatsApp ou no e-mail.';document.getElementById('fim').hidden=false},()=>{ok.style.color='var(--err)';ok.textContent='Não deu para copiar neste aparelho. Use o botão do WhatsApp.'});
  }
 });
 
