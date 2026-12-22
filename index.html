@@ -1,354 +1,337 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ficha cadastral Garden Flamboyant</title>
-<meta name="claude:search" content="Ficha de cadastro de pessoa física para locação no residencial Garden Flamboyant, feita para preencher pelo celular. O candidato avança por etapas (dados pessoais, endereço, trabalho e renda, referências, moradia, garantia) e envia a ficha pronta pelo WhatsApp. Inclui escolha de garantia por fiador ou depósito caução, com campos próprios para cada uma. Parecida com um formulário de cadastro de inquilino ou ficha de locação.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FDFCF7">
+<title>Vaga de Vendas NIO · Contrate+</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f8f6,#0c1714);--card:light-dark(#fff,#13221e);--ink:light-dark(#11201c,#e8f0ed);--mut:light-dark(#5b6d67,#9db1aa);--line:light-dark(#d7e1dd,#2a3d37);--green:#0f3d34;--teal:light-dark(#1f8a76,#4cc3a8);--acc:#e4572e;--err:light-dark(#c0392b,#ff8a7a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#7A00E0}a:hover{color:#5A00A8}
+button,input{font-family:inherit}
+.opt{transition:border-color .15s,transform .1s}
+.opt:hover{border-color:#7A00E0}
+.opt:active{transform:scale(.97)}
+.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.86);opacity:0}}
+.pulse{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px rgba(122,0,224,.18)}}
+@media (prefers-reduced-motion: reduce){.pop,.pulse{animation:none}.opt{transition:none}}
 </style>
+<style>html,body{background:#EFEDE6;color:#1A1A1A}#app{min-height:100vh}input::placeholder{color:#8A8594}</style>
 </head>
 <body>
-<style>
-header{background:var(--green);color:#fff;padding:22px 18px 64px;position:relative;overflow:hidden}
-header .in{max-width:640px;margin:0 auto;position:relative}
-.logo{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
-.logo b{font:600 34px Caveat,cursive;color:#7fd9c3;margin-bottom:-6px;padding-left:18px}
-.logo span{font:500 15px Outfit;letter-spacing:.32em}
-header h1{font-size:clamp(28px,7vw,40px);margin-top:22px}
-header p{margin:8px 0 0;color:#cfe6df;max-width:46ch}
-.petals{position:absolute;right:-40px;top:-34px;width:160px;opacity:.9}
-</style>
-<header>
-  <svg class="petals" viewBox="0 0 200 200" aria-hidden="true">
-    <g fill="#e4572e"><ellipse cx="120" cy="60" rx="34" ry="18" transform="rotate(-30 120 60)"/><ellipse cx="160" cy="95" rx="30" ry="16" transform="rotate(40 160 95)"/><ellipse cx="128" cy="118" rx="32" ry="17" transform="rotate(100 128 118)"/><ellipse cx="92" cy="96" rx="30" ry="16" transform="rotate(160 92 96)"/></g>
-    <ellipse cx="150" cy="40" rx="26" ry="14" fill="#f2a541" transform="rotate(20 150 40)"/>
-    <circle cx="126" cy="88" r="9" fill="#ffd166"/>
-    
-  </svg>
-  <div class="in">
-    <div class="logo" aria-label="Garden Flamboyant"><b>garden</b><span>FLAMBOYANT</span></div>
-    <h1>Ficha de cadastro</h1>
-    <p>Preencha pelo celular em uns 5 minutos. No final, você envia a ficha pronta pelo WhatsApp.</p>
-  </div>
-</header>
+<div id="app"></div>
+<template id="tpl">
+<div style="width: 100%; max-width: 480px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; box-sizing: border-box; background: #FDFCF7; color: #1A1A1A; display: flex; flex-direction: column">
 
-<style>
-main{max-width:640px;margin:-44px auto 0;padding:0 12px 40px;position:relative}
-.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:var(--card);border-radius:14px;padding:10px;box-shadow:0 6px 20px #0002}
-.steps button{border:0;background:none;padding:4px 0 0;cursor:pointer;font-size:11px;color:var(--mut);text-align:center;min-height:44px}
-.steps button i{display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:6px}
-.steps button.done i{background:var(--teal)}.steps button.on i{background:var(--acc)}
-.steps button.on{color:var(--ink);font-weight:600}
-.steps button:disabled{cursor:default}
-.steps[hidden]{display:none}
-@media(max-width:420px){.steps button span{display:none}.steps button.on span{display:inline}.steps{grid-template-columns:repeat(7,minmax(0,1fr))}}
-.panel{background:var(--card);border-radius:16px;padding:20px 16px;margin-top:12px;box-shadow:0 2px 10px #0001}
-.panel h2{font-size:26px}.panel>p.sub{color:var(--mut);margin:6px 0 18px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px}
-.f{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}.f.h{grid-column:auto}
-@media(max-width:380px){.f.h{grid-column:1/-1}}
-.f>label,.f>.lb{font-size:14px;font-weight:600}
-.f>label em,.f>.lb em{color:var(--acc);font-style:normal}
-input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
-textarea{min-height:84px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent)}
-.f.bad input,.f.bad select,.f.bad textarea{border-color:var(--err)}
-.f .msg{font-size:13px;color:var(--err);display:none}.f.bad .msg{display:block}
-.f .hint{font-size:13px;color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{position:relative}
-.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
-.chips span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px}
-.chips input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
-.chips input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
-.f.bad .chips span{border-color:var(--err)}
-.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.big span{flex-direction:column;align-items:flex-start;border-radius:14px;padding:14px;width:100%;gap:2px}
-.big span small{font-size:13px;opacity:.8;font-weight:400}
-.big span strong{font:600 18px Outfit}
-.sec{grid-column:1/-1;font:600 17px Outfit;margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
-.note{grid-column:1/-1;background:color-mix(in srgb,var(--acc) 10%,transparent);border-left:4px solid var(--acc);padding:10px 12px;border-radius:8px;font-size:14px}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
-.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--green)}
-.nav{display:flex;gap:10px;margin-top:22px}
-.nav button,.btn{flex:1;min-height:52px;border-radius:12px;border:0;font:600 17px Outfit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:0 16px}
-.back{background:none;border:1.5px solid var(--line)!important;color:var(--ink)}
-.next,.wa{background:var(--acc);color:#fff}
-.copy{background:var(--green);color:#fff}
-.sum .copy[hidden]{display:none}
-.sum{display:grid;gap:12px}
-.sum section{border:1px solid var(--line);border-radius:12px;padding:12px}
-.sum h3{font-size:16px;display:flex;justify-content:space-between;align-items:center}
-.sum h3 button{border:0;background:none;color:var(--teal);font:600 14px Inter;min-height:44px;cursor:pointer}
-.sum dl{margin:6px 0 0;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 10px;font-size:14px}
-.sum dt{color:var(--mut)}.sum dd{margin:0;overflow-wrap:anywhere}
-.docs{margin:0;padding-left:20px;font-size:15px}
-.ok{font-size:14px;color:var(--teal);text-align:center;min-height:20px;margin-top:8px}
-footer{text-align:center;font-size:13px;color:var(--mut);padding:0 16px 30px}
-</style>
-<main>
-  <nav class="steps" id="steps" aria-label="Etapas"></nav>
-  <form class="panel" id="form" novalidate autocomplete="on"></form>
-</main>
-<footer>Seus dados são usados só para a análise desta locação. Rascunho salvo neste aparelho enquanto você preenche.</footer>
+<div style="padding: 14px 20px 14px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid #E7E3D8">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAAA8CAIAAACsOWLGAAAQAElEQVR4AeycCUDUxRfHuWKB5VoORUFBTLwyb7zv+86yrNRM7dA0O+3faVqW5X1lppkdlnmkWZn3hbdpHqgphoqAgNwsxwIi/8/s/FoWEELFZc3t/5hm3ryZ+f3efH9v3nuz/2zy83QWsmig3DVgY2X5x6KBO6ABC7DugFItU1pZWYBlQcEd0YAFWHdErZZJLcCyYOCOaMACrDuiVjOc1MSPZAGWiRV+ryxnAda9stMmfk8LsEys8HtlOQuw7pWdNvF7WoBlYoXfK8tZgHWv7LSJ39MCLBMrvGC5/3bNAqz/9v5W2NtVGLASzl37rm/Kpz7xH2murnoi9crR3ArTwa0ufGFHzm/jtPPqJWYlX7/VOQqNC/s9+5cxaXOCEgpx785GxQDrUkgu+3F+Y7aNnbWrr+2pVbpFwUmHP8+8u3S4Y1IGz8wXYm1jXS5PvuV/2iOLs5LC88pltoqdpAKAlZtltWZoCq/9yLeuE6K8XjzlOWK7RuVqzdcf/9c1+Bb6D2igAoB15qestOjrTZ9xbDjEUWqwRkf7Tu87Uz+5QkdZXnT8O93OyRnYgMv7c4rMiVUIXanbPyvz4q6ca1lFOkUzNfI6BvXol1khUzMOL8oM25idk54vOvR/ORn5DNQlK6bl8t4cmvoeUWQlXedQYyCrQykRitjVM3lHl2bB2Tcz8/QaXWZCwQGanSYmzP3HZHPIGk8oJrWyOv6teB2G//VztuSYc1kBwEq+JBQd2NHeWC+BnUQz8bzoMubfWh2PbW6dxLVPp+78IB2v5ct2yetGpcqpki/kLW6dhB+z+snUTRO0y7okT/WOOzD3ny21sspOzZ/ulzAzIB4XcP3zadveTf9trHZ535TpfvH75yhiyRfzGAhQ5JzL+6fQTIsSQPn52bSp3vHL+6UwkNUhJ0+h5BnV4xc0SFj/XBqczW9oVw5OnREQf2iBMiGmmhmkZpjz627JNHWpCpTDt+XwPGtHiNdh+IpHUr5okRR7wqytu3hn3sSUpHIRi14tfOol6R0LtZfoKvIwUVHRu0P2/nH0z/iEMnm12ti8Zd2SE88LvXf90PnJde5tXneS1vGaLv/r7slRh3JVLta957gMWa8J6qPiaN74qvbE91ly3bzcfG1MHnVNgO3QX9yf3qrp9omzV227bG3+pte00YdFkOFcyabTRGdXP+Vp272hpslpzqgU/WdDpf8iV474ob+52ztb06zRSVWnv6rnDJdhv4k5a3axx1JueEkr8YGjyQxqb2XCju8607RTMc6Kj+SbHslYUJhvJXiPP+0Z0P6+6CO5SzslZSYKKAsh8/tT3sSUD1ann1AYRoLPVK6Lkdj2Xjr1B4c4UBro6tX4ufMXfrZo8aYtW9euWz9rzvydu0MMvSVVdkzMYEJ6+8xzaf+2mu3s8alLYGdhEY8sycLY0NVrlkvLF51q97Uf9J2bkx7N29/LgG9MbtVtgB0D201QP/q9m+w6slQcnGqA9b7a3d9OMtu9qe70vloCS3Ioa/ez54gP6iVeluYj37gC8davONXqpWLOx1e73+cI24rTln+BUWZQewsI0uw8WUxo5yCaG8Zr4TAEpqPGxquO3eCV7nB4x8MLFYNH09yoAoClCbTt+pEzLgtHEucUNDsoIeHsteAxTtVa3mdQkE6nW7J0WWxcXBUfn3ZtW9epHUTXlq3bDx46TKUkwibhx9CLTWo60omKMZ3+SSeb9QcpCHZws27wmKjjCcUcE0ZOChQpqzRWMHT1VIkyRYaU3lS5WXvcL+aMOV7ahHx7kQeFjcQlNUwIrH2DhaLObSjqOxpkKrxSAcDindu/qR680g3Lj2cN4cbyOfZd4EKXgbbv3J2ekdGqZYvx48b07tlj+LAhz4wcTu/mrduuXStxM+JCla6qze6z05sEhhgo+g/RC7KNrYtvc7FJyHDoUJZO2Wm3dfqc/SUb2/xdn5QZ/vHyUXUp4tgtadHoI+KB6dUE2FJKwujaCftrFXdKYE4yza2sGGChBWzGy2FeeAyjD3tMTK+MAwHTmHCtaHbt3IlSUs3AwAcbPKDTZV++HCk5xUuDw+tcueirEcphzxjCgUJpIMMBZPCdDV3lWAldoZteLf6HgSkhH2fwGEG9VRief53fgGMiUwKCefUTJ9rGzb4/IWKvgJR7dTum+tdJKkSgqPZN8xAkFQmnIW3sdZziyEMiXMen5nw0PEBOTjZ1J6dCZsfZWQ1Tly26qBQnW3vhl8DHBaE0Jnu10gXCjPm5yvFola+3HflKKGYsUlDPz1cmEaxSJa2MesM2ZK8emqq9ct27rt0Lf4q8Xf/PXV18hPILTSgmLfRne5+yHLkG7ZW8Kg3tMO0Y+3GhXh/kVR5/xlP6YYXGmEdDvJspn4SoilOAtDvhdBHC5ZridpVQXD5P9erVqJwMPUUpiRMw9NQZ6r5Vq1DekAzmJ/FvPUwKCzl6iPdN1wd9hh5ttCLpUlX0WitbaegvVLG2NsJLqZJWRr0H5ile9sgdGp+GwrUSk+oFCk0ouIX+DFat50yXMUc9H/3BDdNef5BDpXoFJ2OhAWbTEKo02cOQU/iiVRL5njoDVITTRYgwDT2SPAz5RARobVq1tLOzW7f+1yNH/+T4I0L8+tvlWq22aeNGbm5KjFb8yTEJMrwn3SCdGGMZemlyXMognzpENpISqlRfbHm+EXJgFqH8W7JYGfHCMyP04wULJtQvVGjCgj6l5ttM8f+weQrrLvmXSYFFzhC1PL7G/cm17kTXRYjE0rgTngjIKNrLy+vRRwbqdLqf1q2fPOXj2fMWhF+4SGzYr29vZEqhRsOU0/PXF0SgLiXlIdtgsBL875gksht0EXP9tV4crJgrQno4ZbdYjh6IC8pMELgRNeM/vUGSDAlovqhCknoBY4vl6KlsR8ZVZUKwKBMWoH/PNPG9yQkpSddRmi0pb2Ka5yOtRzhWb6Cyu8UX5YMesNi16SglTYCr/trL49u2aRVU6/5WLYJHPDWU2FClKnG4nLDDu04E89S5yZkVmEAScl7dRJmDaDHWyaOmOESIzj5rlEgue0mbJCShXjNdKG+KDOHkqidSfxmdJs3SDWdoOFRkNOj6fkBK+FbhUGKBtDEKeuBL8gtW7BM+Phl8+TH0nusibfDWt9JJuJOk3fF+Bqn56b6KCy/HmltpUmDhUP+rs9l0lCOWzKAmLy/PPr16jhg+rH+/PkFBtQz8UiouPrZPb9GQU0AmJSKPa5OEsGupkYojNXyzRgKCgxKPGBm2jUzHA/psFs18/QlF5YaUb3QUtn3NuXprEfeTpyD1micMn9Ego3mwOn3muxCNYiC/6Smua7gFwiyRm60/SLGvjOz4jrNMmCH251dZ1/WPzJcwardHlUbimObL5Fpp15R0DBgJiEL2j/HmRCYFVtlfPDIyau++A9t27CxOIXv3nQs7X/pUuCavnPd6aIkrbhzx15gjntylyCGaGrbPH/TgpoUuiPN3wmVvcrOyl5LsGlcxUO85rjQNBAd6eFkBkzzZM3s0I3d6wCdpwrGFMAvRhFyqCNMIR1KLF5xei/DiPgcQc0c07Hd3ZF6/5G38FancrHlU+BCuuoOb/rC0sgJVNLlc4oG7TnEetsEdqL0S7lX3oX8x3nLpCinNEVg/rlqz8IslGzZu2r5jV3HauGkLXvx3368gSCxdZU1GCuPX7DlHaQaMhTEh7ChExMB2GndR5yoGKgjfYFlZwYGwdsnJKZciIvQ8UXBzB79qU+UUYxRNSPQV/iPfwX0OIG43QV2rhwoZoFlYRLTgQ4BJNIz+cAF54PZvqWv1VPm3VZYz6jevqtkBa+++/SdOhvr4VB708EPPjny6OD35+GPV/PzO/HX2901bTK/LtDTtvM+A/Ve7ynBrafrHM58Vbw5YJnju02fOsspTQ55s2qRxYGCN4tTggfovjH6WC8QDBw/l5Jj6siw+IV6nE87UpYjLPKeFStKA2QErOTnZ0dFRo3Ev6Ykl399fpE9j467KpsnKmoGB/fr0Jpc2oH9fky16Ny5kdsAilrJWfNbS9GlrK6Kk3FxxZVaSHM7Q5cioCxcuxscX/JArOzv7Ii5SxOXUVOWnf8WH63S62Li4yKjojIxCqSMp2bpVi0GPDNS4u8umoUxKSo6MiuLi3MC55UpqWlpqatqtDY8wD1NqUmA5uFsTY3M5eGsqK+OonbtC5i1Y+Na770+bOfvzL5Ys+errWXPnf/nV12Dl1w2/T/rw48VffrVoydJPps/6aOq0sMIB5p59+2fOmTd5ytS58xcuXLR4ytRps+cuOP93uGHpmJhYZoaIMAzM02f+mjpt5vRZcxYuWsKcUz+dUfy3PTiFwI4hzBAefoEKEAcEqWlpf4dfuHDhYkJCQmJSUoL+H7zMc2HniU6QPHb8BMKXIiLOngvjEoK1Qk+dhpOZmRkZFR0bG0f96LHjiDFVWlrarpA9Ol02dboyMpWrJGRMTCYFVv2HHXi9pR2SyE9SkcRVtCSjBGMZTJZ+8A3ljp88GaNXd8sWzbt07kiW1cHBIfzCRbCy/8AhbrWbN8N/a2Rvb491WfbtcmNviT3WatPJ77dr25qxHh6aq/Hx3y7/ISk5Wb9gQWHzz/8zh91d/sOP7KiTk1PLFsEsxx059QJRfQ2gEHMcOHRYrVaz30y7Zdt2f//qbq6uACUwsAawSkzgf0lU3N3cKlXy5karZs3AlJRUrrOOHT/JU12+HFk7qFb0lSuAkrRLNT/fU2fE5Wl0VHTjRg13h+x11f/j4KDav/8gAVBIyF794hVQmBRY5G+I82NPXAuZKo6Y5It5C5skLusiEoaUl3aXpyeOcgf069u1c6cnBj/68vixBtWOGzP64Yf6c1n0/LOjJHPzlm2yQjlo4IBJ771Nfr93zx6MHf3sKHYXy7Fr9x56b0ghe5TNGz92zIB+fVju7f+9DrxuKJyRnnElJgZMA6/cnNLOcYaDJ+BYubJ3ZlYWTchepeJ5IKKWtDQtvdWrCV+TLigvT59RpWZllaN3EnJyy1Ol+onLWpgUWDzU4NWKa8KdBpcqgMxwIS3vgJEpd8IqEEXKaQ1hQdUqPhBMDAClJBeXQhc7NOXA6OhoKVC8TE5JkUxHR2GPqZdy6YS9iU9IsLG2trWxcXN348TEM2MIhJU6fjKU84u62skpJiYG9MTExpbkbGHSkGQeSmPKzc3hKGSGv8PDNRqNcddN1G9b1NTAkodXXGgudxrchWHDDBfS8qb2tt/oxhPwlRfvcHQSl5K5+o/buDc7J4ejc8/e/Wt+WpeQmEgX5oHyhuT7z294fvhxlVZbcO1dRLhdm1ZwqlXza9akMcjjdO7SqWOAv7+Tk6Ps4uRq26Z1QEB1jjxOwBoBAX5+vi2Dm1etUiXAv3o7/fBWLYOZpGnjxiC+Y/t2nNRubuImoHWrlvClTI/u3ah37dLJ1cW1fds21CuETA0smWvOzbIiDT1kvYYcK3K54wAABNdJREFUdJHXdlCpcEuLMIs38/Ovw7S2KefnxzysWrN20gcf4ez/vmkz7pdciLVKos4dO6rVAqAcTNNnzeUOCgeouLCXl5dkOjo64lrJOmACYYauqlV8Avz9DV1U6JXCUsbTQ/ygQqNRrL43XP203KgiTIsS84wbQEWaNCoVQuW8MWV5hw7viEuJ5w561u4rbnCLDOGbhnP4jyOUpVCE/tfJKLEUmZvtIj0xd8FCwisG8sV/OOm91199ydfXl2YphM0YO/p5nCqMIsZv+45d8z9bVDyXQVRYZJLi38+69b9qtVr5m+wiwsWbxYcXl6lATgUAq8sH4hq1Ugm/gezcsQPqQMUkC8gLGGjDxs3wISLzaTNmR0dfqVe3joeHBk55EbmGLL2b/PRTQzmnAEoZZ8aE4LO/8+aEhg82YAhZA45FKsZUyVtYLPxxnp9ogIB09U/rMjOzkOFddDrl99GckgR2MDF72EsqEG6ZPIvJRTA8JycnMzOT4UxCL24ZYSYVs6IKAFbp7w9Wxo15HicjMzOLTKaBuEP8ctk3qPtKbCz+clCt+4nsSp/qZntJAcghuNiyclMlx9bjjw3ipGMUiVkcNSoG2rPvAPXde/Z6enqSaKAuiXjT17cqaQjZJK9x5uxZUhi8eHx8fGRk1MFDfzir1UePHUNg245dlStX3ri54JI0ZO8+zsF/NfCMNTGZHbB4fxT9zIjhhP1Tp0yWNHniO9in8PALZCDJ6yDz4IMN2Egq5UjEZXI24Csrt1DeZyeuBDA8KvsbHPRYQY7O7OwcsIJlwnMHzThnan0YYVju3LkwnC2E4cTGxgIvXhY7x7T4c9ev55MnYziTcKlAnKGyN7vfz5gjsNBmEbK3tx825IlOHdqzDfv2i0+/iEC5NGvdX1POs/7X3/CWqFNm66+cqZdEZPNXrFx99M9jHFLfr1iZpg8MScGWJG/g2+gjDyCCgQxu3szApwL4OP6oQM7Ozr6+vq1aBEucwZEkhzs6OAQE+HPLJJnmU94dwJL66t6tC66MrBf5xCXzNks8pODmTZmENPfEyVMWfP4FZZQ+g0XOCf4N6cSJ0JOhp9as/Zm7o1OnRR4cR75v755FhOvWqQ3HuCStgDdGGpbDjuS77HVxdvbzrcrdQFRUVGJikq2dHWHEubAwedgZD2eV2Ng4ek+eDJUBBzOYD91NwEJraPPVl1/EuWZXaN6QWrUI5jamQ/t2xr3NmzWByTYYM5s0aggTMjAHDuj/4tgxHdq3ZSGwSx6I3ueeGYnbJ2WcndVwoPr16knOG6+/Ajh6dOvCIwH9V14aZ0C/FJAlvVSMy9pBtTw9PEgNtGzRvMED9WWvWq328/UFcNr0dG26lgQE/CaNG0mTZjy8RoC/j09lbHnzZk25z0HMrOguAxa6I3nDllApibiwY6fJHxoLoH2YxHrGTDYMJmTMZC97du8GOEYMH9arZ3d62UKDAJlJOFD9enUlk60FZx07tOciiMO6kre35N9OCeC6d+0ycED/25mkYsfefcCqWH1ZVi+jBizAKqOiLGI3pwELsG5OXxbpMmrAAqwyKqqYmIVRqgYswCpVPZbOW9UAwMq3Ev/FHUtp0UB5agBg3SomLeMsGihZAxZglawbS89taMACrNtQnmVoyRr4PwAAAP//wOAh8QAAAAZJREFUAwAyMfH2kJBTNgAAAABJRU5ErkJggg==" alt="Contrate Mais, recrutamento inteligente" style="width: 140px; height: 42px; object-fit: contain; mix-blend-mode: multiply; margin-left: -6px">
+<div style="font-size: 12.5px; color: #5F5A6B">Vendas · NIO</div>
+</div>
+<div style="position: relative">
+<div style="position: absolute; top: 14px; left: 12.5%; width: 75%; height: 2px; background: #E3DED2"></div>
+<div style="position: absolute; top: 14px; left: 12.5%; width: {{ trailW }}; height: 2px; background: #7A00E0; transition: width .4s"></div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+<sc-for list="{{ nodes }}" as="n" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: {{ n.bg }}; color: {{ n.fg }}; border: 2px solid {{ n.bd }}">{{ n.mark }}</div>
+<div style="font-size: 12px; font-weight: 600; color: {{ n.lab }}">{{ n.name }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
 
+<div style="flex-grow: 1; padding: 22px 20px 22px; display: flex; flex-direction: column; gap: 20px">
+
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 12px">
+<img src="data:image/png;base64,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" alt="NIO" style="width: 56px; height: 56px; border-radius: 14px; object-fit: cover; flex-shrink: 0">
+<div style="display: flex; flex-direction: column; gap: 3px">
+<div style="font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px; color: #7A00E0">VAGA DE VENDAS · GOIÂNIA</div>
+<div style="font-size: 14px; color: #45414F">Vendas de internet NIO</div>
+</div>
+</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -0.5px">Trabalhe 6 horas. A tarde é sua.</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.45; color: #45414F">Das 9h às 15h, atendendo quem já ligou querendo contratar internet NIO.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="background: #FFFFFF; border: 1px solid #7A00E0; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 14px; color: #45414F">Salário + comissão, em média</div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.1; color: #7A00E0">R$ 2.500 por mês</div></div>
+<div style="background: #FFFFFF; border: 1px solid #D5CFC2; border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center"><div style="font-size: 14px; color: #5F5A6B">Jornada</div><div style="font-size: 16px; font-weight: 700">6 horas · saída às 15h</div></div>
+
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.4; color: #1A1A1A">
+<div style="display: flex; gap: 10px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1B7F3B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px"><path d="M4 10.5l4 4 8-9"/></svg><div>Tarde livre para estudar, cuidar da família e tocar seus projetos</div></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1B7F3B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px"><path d="M4 10.5l4 4 8-9"/></svg><div>Carteira assinada (CLT)</div></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1B7F3B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px"><path d="M4 10.5l4 4 8-9"/></svg><div>O cliente é quem liga: você não corre atrás de ninguém</div></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1B7F3B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px"><path d="M4 10.5l4 4 8-9"/></svg><div>Marca conhecida: internet NIO</div></div>
+</div>
+<div style="flex-grow: 1"></div>
+<button type="button" onClick="{{ start }}" style="height: 60px; border: 0; border-radius: 16px; background: #7A00E0; color: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer">Garantir minha entrevista em 2 minutos</button>
+</sc-if>
+
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 1 de 6</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Em qual bairro você mora?</h1>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ bairros }}" as="b" hint-placeholder-count="8">
+<button type="button" class="opt" onClick="{{ b.pick }}" style="min-height: 56px; padding: 8px 12px; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 15px; font-weight: 600; cursor: pointer">{{ b.label }}</button>
+</sc-for>
+</div>
+<button type="button" class="opt" onClick="{{ abrirOutro }}" style="min-height: 64px; padding: 10px 16px; display: flex; align-items: center; gap: 12px; text-align: left; border: 1.5px solid #7A00E0; border-radius: 14px; background: #F4EBFF; color: #7A00E0; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">Outro bairro</span><span style="font-size: 13.5px; color: #45414F">Usar minha localização ou digitar o CEP</span></span>
+</button>
+</sc-if>
+
+<sc-if value="{{ s1b }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 1 de 6</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Onde você mora?</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #45414F">Usamos só para calcular seu trajeto até o trabalho.</p>
+<button type="button" onClick="{{ usarLocal }}" style="min-height: 64px; padding: 10px 16px; display: flex; align-items: center; gap: 12px; text-align: left; border: 0; border-radius: 16px; background: #7A00E0; color: #FFFFFF; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 700">Estou em casa</span><span style="font-size: 14px">Usar minha localização agora</span></span>
+</button>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: #5F5A6B"><div style="flex-grow: 1; height: 1px; background: #D5CFC2"></div>ou<div style="flex-grow: 1; height: 1px; background: #D5CFC2"></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="cep" style="font-size: 14px; font-weight: 600; color: #45414F">Digite seu CEP</label>
+<input id="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="74000-000" value="{{ cep }}" onChange="{{ setCep }}" style="height: 56px; box-sizing: border-box; padding: 0 16px; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 20px; letter-spacing: 1px">
+</div>
+<button type="button" disabled="{{ cepCant }}" onClick="{{ usarCep }}" style="height: 56px; border: 0; border-radius: 16px; background: {{ cepBg }}; color: {{ cepFg }}; font-size: 17px; font-weight: 700; cursor: pointer">Continuar com o CEP</button>
+<div style="flex-grow: 1"></div>
+<button type="button" onClick="{{ voltarLista }}" style="height: 44px; border: 0; background: transparent; color: #5F5A6B; font-size: 14px; cursor: pointer; text-decoration: underline">Voltar para a lista de bairros</button>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 2 de 6</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Como você vem para o trabalho?</h1>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ transportes }}" as="t" hint-placeholder-count="3">
+<button type="button" class="opt" onClick="{{ t.pick }}" style="height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer">{{ t.label }}</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="background: #7A00E0; color: #FFFFFF; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px">DESTRAVADO · SEU TRAJETO</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 54px; line-height: 1">{{ tempo }} min</div>
+<div style="font-size: 16px; line-height: 1.4">de {{ bairro }} até a unidade, de {{ transpLower }}.</div>
+<div style="font-size: 12.5px; color: #E9D9FF">Estimativa ilustrativa do protótipo.</div>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.4; color: #1A1A1A">Saindo às 15h, você está em casa às <strong style="color: #7A00E0">{{ chegada }}</strong>. O resto do dia é seu.</p>
+<div style="flex-grow: 1"></div>
+<button type="button" onClick="{{ go4 }}" style="height: 60px; border: 0; border-radius: 16px; background: #1A1A1A; color: #FFFFFF; font-size: 18px; font-weight: 700; cursor: pointer">Continuar</button>
+</sc-if>
+
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 3 de 6</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Você consegue trabalhar de segunda a sábado, das 9h às 15h?</h1>
+<p style="margin: 0; font-size: 15px; color: #5F5A6B">Com folga rotativa.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" class="opt" onClick="{{ go5 }}" style="height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer">Consigo</button>
+<button type="button" class="opt" onClick="{{ out }}" style="height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer">Não consigo</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 4 de 6</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Salário + comissão, em média R$ 2.500 por mês. Atende você?</h1>
+<p style="margin: 0; font-size: 15px; color: #5F5A6B">Quem vende mais, ganha mais.</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" class="opt" onClick="{{ go6 }}" style="height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer">Atende</button>
+<button type="button" class="opt" onClick="{{ out }}" style="height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer">Não atende</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 5 de 6</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Quando você pode começar?</h1>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" class="opt" onClick="{{ go7 }}" style="height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer">Já</button>
+<button type="button" class="opt" onClick="{{ go7 }}" style="height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer">Em 15 dias</button>
+<button type="button" class="opt" onClick="{{ go7 }}" style="height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer">Em 30 dias</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ s7 }}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="background: #7A00E0; color: #FFFFFF; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px">DESTRAVADO · VOCÊ COMBINA</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.08">Horário, salário e trajeto fecham com a vaga.</div>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.45; color: #45414F">Falta um passo para escolher o horário da entrevista: a gente quer ouvir a sua voz.</p>
+<div style="flex-grow: 1"></div>
+<button type="button" onClick="{{ go8 }}" style="height: 60px; border: 0; border-radius: 16px; background: #1A1A1A; color: #FFFFFF; font-size: 18px; font-weight: 700; cursor: pointer">Continuar</button>
+</sc-if>
+
+<sc-if value="{{ s8 }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 6 de 6</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Conta do seu último trabalho.</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.45; color: #45414F">O que você fazia, quanto tempo ficou e por que saiu. Nunca trabalhou? Conta o que você faz hoje. Uns 30 segundos.</p>
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
+<sc-if value="{{ recIdle }}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-label="Gravar áudio" onClick="{{ recStart }}" style="width: 112px; height: 112px; border: 0; border-radius: 50%; background: #7A00E0; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+</button>
+<div style="font-size: 16px; font-weight: 600">Toque para gravar</div>
+</sc-if>
+<sc-if value="{{ recOn }}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="Parar gravação" class="pulse" onClick="{{ recStop }}" style="width: 112px; height: 112px; border: 0; border-radius: 50%; background: #7A00E0; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg>
+</button>
+<div style="font-size: 16px; font-weight: 600">Gravando. Toque para parar.</div>
+</sc-if>
+<sc-if value="{{ recDone }}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="align-self: stretch; background: #FFFFFF; border: 1px solid #D5CFC2; border-radius: 16px; padding: 16px; display: flex; align-items: center; gap: 12px">
+<svg role="img" aria-label="Áudio gravado" width="250" height="28" viewBox="0 0 250 28" fill="none" stroke="#7A00E0" stroke-width="4" stroke-linecap="round"><path d="M4 11v6M16 7v14M28 3v22M40 9v10M52 5v18M64 11v6M76 4v20M88 8v12M100 2v24M112 7v14M124 11v6M136 5v18M148 9v10M160 3v22M172 8v12M184 11v6M196 6v16M208 9v10M220 12v4M232 8v12M244 11v6"/></svg>
+<div style="font-size: 14px; color: #45414F">0:28</div>
+</div>
+<button type="button" onClick="{{ go9 }}" style="align-self: stretch; height: 60px; border: 0; border-radius: 16px; background: #7A00E0; color: #FFFFFF; font-size: 18px; font-weight: 700; cursor: pointer">Enviar áudio</button>
+<button type="button" onClick="{{ recReset }}" style="height: 44px; border: 0; background: transparent; color: #45414F; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: underline">Gravar de novo</button>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ s9 }}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="background: #7A00E0; color: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px">VOCÊ PASSOU DA TRIAGEM</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1">Próximo passo: sua entrevista.</div>
+<div style="font-size: 16px; line-height: 1.4">Gostamos de te ouvir. Agora é uma conversa com quem contrata para a vaga.</div>
+</div>
+<div style="font-size: 17px; font-weight: 700; color: #1A1A1A">Escolha o dia e a hora da entrevista:</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ slots }}" as="sl" hint-placeholder-count="3">
+<button type="button" class="opt" onClick="{{ sl.pick }}" style="display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A00E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span style="flex-grow: 1">{{ sl.label }}</span><span style="font-size: 14px; font-weight: 700; color: #7A00E0">Agendar</span></button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ s10 }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; font-weight: 600; color: #7A00E0">Entrevista reservada: {{ slot }}</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Em nome de quem fica a entrevista?</h1>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="nome" style="font-size: 14px; font-weight: 600; color: #45414F">Nome completo</label>
+<input id="nome" type="text" autocomplete="name" value="{{ nome }}" onChange="{{ setNome }}" style="height: 56px; box-sizing: border-box; padding: 0 16px; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="email" style="font-size: 14px; font-weight: 600; color: #45414F">E-mail</label>
+<input id="email" type="text" inputmode="email" autocapitalize="off" autocomplete="email" value="{{ email }}" onChange="{{ setEmail }}" style="height: 56px; box-sizing: border-box; padding: 0 16px; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px">
+</div>
+<div style="flex-grow: 1"></div>
+<button type="button" disabled="{{ cantSend }}" onClick="{{ go11 }}" style="height: 60px; border: 0; border-radius: 16px; background: {{ sendBg }}; color: {{ sendFg }}; font-size: 18px; font-weight: 700; cursor: pointer">Confirmar entrevista</button>
+</sc-if>
+
+<sc-if value="{{ s11 }}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="background: #7A00E0; color: #FFFFFF; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px">ENTREVISTA MARCADA</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 38px; line-height: 1.05">{{ slot }}</div>
+<div style="border-top: 2px dashed #FFFFFF; padding-top: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.4">
+<div><strong>{{ primeiroNome }}</strong>, sua vaga na entrevista está garantida.</div>
+<div style="display: flex; align-items: center; gap: 10px"><img src="data:image/png;base64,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" alt="NIO" style="width: 36px; height: 36px; border-radius: 9px; object-fit: cover; flex-shrink: 0"><div>Consultor de Vendas Receptivas</div></div>
+<div>[ENDEREÇO DA UNIDADE]</div>
+</div>
+</div>
+<button type="button" style="height: 60px; border: 0; border-radius: 16px; background: #1A1A1A; color: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer">Receber a confirmação no WhatsApp</button>
+<button type="button" style="height: 56px; border: 1px solid #D5CFC2; border-radius: 16px; background: transparent; color: #1A1A1A; font-size: 16px; font-weight: 600; cursor: pointer">Anexar currículo (opcional)</button>
+<div style="flex-grow: 1"></div>
+<button type="button" onClick="{{ reset }}" style="height: 44px; border: 0; background: transparent; color: #5F5A6B; font-size: 14px; cursor: pointer; text-decoration: underline">Recomeçar o protótipo</button>
+</sc-if>
+
+<sc-if value="{{ sOut }}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Essa vaga não encaixa com você agora.</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.45; color: #45414F">Sem problema. Suas respostas ficam guardadas e a gente te mostra vagas com outro horário ou outra faixa de salário.</p>
+<div style="flex-grow: 1"></div>
+<button type="button" style="height: 60px; border: 0; border-radius: 16px; background: #7A00E0; color: #FFFFFF; font-size: 18px; font-weight: 700; cursor: pointer">Ver outras vagas</button>
+<button type="button" onClick="{{ reset }}" style="height: 44px; border: 0; background: transparent; color: #5F5A6B; font-size: 14px; cursor: pointer; text-decoration: underline">Recomeçar o protótipo</button>
+</sc-if>
+
+</div>
+</div>
+</template>
 <script>
-{
-const WA='5562984888100'; // número que recebe as fichas
-const KEY='garden-ficha-v1';
-const casado=s=>s.civil==='Casado(a)'||s.civil==='União estável';
-const fiador=s=>s.gar==='Fiador';
-const caucao=s=>s.gar==='Depósito caução';
-const fCasado=s=>fiador(s)&&(s.fcivil==='Casado(a)'||s.fcivil==='União estável');
-const UF=['GO','DF','MG','MT','MS','TO','BA','SP','RJ','PR','SC','RS','ES','PA','AM','MA','PI','CE','RN','PB','PE','AL','SE','RO','AC','AP','RR'];
-
-const STEPS=[
-{k:'Você',t:'Seus dados',s:'Quem vai assinar o contrato.',f:[
- ['nome','Nome completo','text',{req:1,ac:'name'}],
- ['cpf','CPF','cpf',{req:1,h:1}],
- ['nasc','Data de nascimento','date',{req:1,h:1}],
- ['rg','RG','text',{h:1,im:'numeric'}],
- ['rgorg','Órgão emissor / UF','text',{h:1,ph:'SSP/GO'}],
- ['natural','Naturalidade','text',{ph:'Cidade / UF'}],
- ['mae','Nome da mãe','text',{req:1}],
- ['cel','Celular / WhatsApp','tel',{req:1,h:1,ac:'tel'}],
- ['email','E-mail','email',{req:1,h:1,ac:'email'}],
- ['civil','Estado civil','chips',{req:1,o:['Solteiro(a)','Casado(a)','União estável','Divorciado(a)','Viúvo(a)']}],
- ['_c','Cônjuge / companheiro(a)','sec',{w:casado}],
- ['conj','Nome do cônjuge','text',{req:1,w:casado}],
- ['conjcpf','CPF do cônjuge','cpf',{req:1,h:1,w:casado}],
- ['conjcel','Celular do cônjuge','tel',{h:1,w:casado}],
- ['conjrenda','Renda mensal do cônjuge','money',{w:casado,hint:'Se compõe a renda da família, ajuda na aprovação.'}]
-]},
-{k:'Endereço',t:'Onde você mora hoje',s:'Endereço residencial atual.',f:[
- ['cep','CEP','cep',{req:1,h:1}],
- ['uf','UF','select',{req:1,h:1,o:UF}],
- ['rua','Rua / avenida','text',{req:1,ac:'address-line1'}],
- ['num','Número','text',{req:1,h:1,im:'numeric'}],
- ['compl','Complemento','text',{h:1,ph:'Qd, Lt, Apto'}],
- ['bairro','Bairro','text',{req:1,h:1}],
- ['cidade','Cidade','text',{req:1,h:1,ac:'address-level2'}],
- ['tempo','Tempo nesse endereço','select',{h:1,o:['Menos de 1 ano','1 a 2 anos','3 a 5 anos','Mais de 5 anos']}],
- ['mora','Você mora em imóvel','select',{h:1,o:['Alugado','Próprio','De familiares','Outro']}],
- ['alugatual','Aluguel que paga hoje','money',{w:s=>s.mora==='Alugado'}],
- ['fone2','Outro telefone (opcional)','tel',{}]
-]},
-{k:'Renda',t:'Trabalho e renda',s:'Para a análise de crédito.',f:[
- ['vinc','Vínculo','chips',{req:1,o:['CLT','Servidor público','Autônomo / liberal','Empresário','Aposentado','Outro']}],
- ['emp','Empresa onde trabalha','text',{req:1,w:s=>s.vinc!=='Aposentado'&&s.vinc!=='Autônomo / liberal'}],
- ['empfone','Telefone da empresa','tel',{h:1,w:s=>s.vinc!=='Aposentado'&&s.vinc!=='Autônomo / liberal'}],
- ['adm','Data de admissão / início','date',{h:1,w:s=>s.vinc!=='Aposentado'}],
- ['cargo','Ocupação / cargo','text',{req:1}],
- ['renda','Renda mensal bruta','money',{req:1,h:1}],
- ['outras','Outras rendas (valor)','money',{h:1}],
- ['outrasorig','Origem das outras rendas','text',{ph:'Ex.: aluguel, pensão, freelas',w:s=>!!s.outras}]
-]},
-{k:'Referências',t:'Referências',s:'Uma bancária, uma pessoal e uma comercial.',f:[
- ['_b','Referência bancária','sec',{}],
- ['banco','Banco','text',{req:1,ph:'Ex.: Itaú, Nubank, Sicoob'}],
- ['ag','Agência','text',{h:1,im:'numeric'}],
- ['conta','Conta','text',{h:1,im:'numeric'}],
- ['desde','Cliente desde','text',{h:1,ph:'Ano',im:'numeric'}],
- ['_p1','Referência pessoal','sec',{}],
- ['r1nome','Nome','text',{req:1}],
- ['r1cel','Celular','tel',{req:1,h:1}],
- ['r1rel','Relação','text',{req:1,h:1,ph:'Irmão, amigo, chefe…'}],
- ['_n','','note',{txt:'Prefira alguém que não vá morar com você.'}],
- ['_p2','Referência comercial','sec',{}],
- ['rcnome','Empresa / loja','text',{req:1,ph:'Ex.: loja onde compra a prazo, antigo locador'}],
- ['rccont','Pessoa de contato','text',{h:1}],
- ['rcfone','Telefone','tel',{req:1,h:1}]
-]},
-{k:'Moradia',t:'Sobre a moradia',s:'Ajuda a preparar a unidade e o acesso à garagem.',f:[
- ['unid','Unidade de interesse','text',{h:1,ph:'Ex.: Apto 203'}],
- ['entrada','Previsão de mudança','date',{h:1}],
- ['pessoas','Quantas pessoas vão morar','select',{req:1,h:1,o:['1','2','3','4','5','6 ou mais']}],
- ['quem','Quem vai morar com você','textarea',{ph:'Nome e parentesco de cada um',w:s=>s.pessoas&&s.pessoas!=='1'}],
- ['pet','Tem pet?','chips',{req:1,o:['Sim','Não']}],
- ['petq','Qual / quantos','text',{h:1,ph:'Ex.: 1 cachorro',w:s=>s.pet==='Sim'}],
- ['petp','Porte','select',{h:1,o:['Pequeno','Médio','Grande'],w:s=>s.pet==='Sim'}],
- ['veic','Tem veículo?','chips',{req:1,o:['Sim','Não']}],
- ['marca','Marca','text',{h:1,w:s=>s.veic==='Sim'}],
- ['modelo','Modelo','text',{h:1,w:s=>s.veic==='Sim'}]
-]},
-{k:'Garantia',t:'Garantia do contrato',s:'Escolha uma opção.',f:[
- ['gar','','big',{req:1,o:[['Fiador','Indico um fiador','Pessoa com renda e imóvel próprio'],['Depósito caução','Pago caução','Valor em dinheiro, devolvido no fim']]}],
- ['_f','Dados do fiador','sec',{w:fiador}],
- ['fnome','Nome completo do fiador','text',{req:1,w:fiador}],
- ['fcpf','CPF','cpf',{req:1,h:1,w:fiador}],
- ['fcel','Celular / WhatsApp','tel',{req:1,h:1,w:fiador}],
- ['femail','E-mail','email',{h:1,w:fiador}],
- ['frel','Relação com você','text',{h:1,ph:'Pai, tio, amigo…',w:fiador}],
- ['fcargo','Ocupação','text',{h:1,w:fiador}],
- ['frenda','Renda mensal','money',{req:1,h:1,w:fiador}],
- ['fcivil','Estado civil do fiador','chips',{req:1,o:['Solteiro(a)','Casado(a)','União estável','Divorciado(a)','Viúvo(a)'],w:fiador}],
- ['fconj','Nome do cônjuge do fiador','text',{req:1,w:fCasado,hint:'O cônjuge também assina a fiança.'}],
- ['fimovel','Tem imóvel próprio quitado?','chips',{req:1,o:['Sim, em Goiânia/região','Sim, em outra cidade','Não'],w:fiador}],
- ['fimend','Endereço do imóvel','text',{req:1,w:s=>fiador(s)&&s.fimovel&&s.fimovel!=='Não'}],
- ['_fn','','note',{w:fiador,txt:'Vamos falar com o fiador para confirmar os dados e pedir os documentos dele.'}],
- ['_k','Depósito caução','sec',{w:caucao}],
- ['cmeses','Valor da caução','chips',{req:1,o:['1 aluguel','2 aluguéis','3 aluguéis'],w:caucao}],
- ['_kn','','note',{w:caucao,txt:'A caução é paga no ato da entrega das chaves. Por lei, a caução em dinheiro é de no máximo 3 aluguéis. O valor fica guardado e volta para você no fim do contrato, descontados eventuais débitos ou danos.'}]
-]},
-{k:'Enviar',t:'Revise e envie',s:'Confira tudo. Toque em “Editar” para corrigir.',f:[]}
-];
-
-// ---------- estado
-let S={step:0,v:{},max:0};
-try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.v)S=d}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const vis=o=>!o.w||o.w(S.v);
-
-// ---------- máscaras e validação
-const dig=x=>x.replace(/\D/g,'');
-const M={
- cpf:x=>{x=dig(x).slice(0,11);return x.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2')},
- tel:x=>{x=dig(x).slice(0,11);if(x.length<3)return x;const p=x.length>10?5:4;return'('+x.slice(0,2)+') '+x.slice(2,2+p)+(x.length>2+p?'-'+x.slice(2+p):'')},
- cep:x=>{x=dig(x).slice(0,8);return x.length>5?x.slice(0,5)+'-'+x.slice(5):x},
- money:x=>{x=dig(x).slice(0,10);if(!x)return'';return'R$ '+(Number(x)/100).toLocaleString('pt-BR',{minimumFractionDigits:2})}
-};
-const cpfOk=c=>{c=dig(c);if(c.length!==11||/^(\d)\1+$/.test(c))return false;for(let t=9;t<11;t++){let s=0;for(let i=0;i<t;i++)s+=c[i]*(t+1-i);if(((s*10)%11)%10!=c[t])return false}return true};
-const check=(id,ty,o)=>{
- const v=(S.v[id]||'').trim();
- if(!v)return o.req?'Campo obrigatório':'';
- if(ty==='cpf'&&!cpfOk(v))return'CPF inválido — confira os números';
- if(ty==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return'E-mail inválido';
- if(ty==='tel'&&dig(v).length<10)return'Telefone incompleto';
- if(ty==='cep'&&dig(v).length!==8)return'CEP incompleto';
- return'';
-};
-
-// ---------- render
-const stepsEl=document.getElementById('steps'),form=document.getElementById('form');
-function field([id,lb,ty,o]){
- const req=o.req&&ty!=='sec'?' <em>*</em>':'';
- const cls='f'+(o.h?' h':'');
- const w=` data-id="${id}"${vis(o)?'':' hidden'}`;
- if(ty==='sec')return`<div class="sec"${w}>${esc(lb)}</div>`;
- if(ty==='note')return`<div class="note"${w}>${esc(o.txt)}</div>`;
- const val=esc(S.v[id]||''),hint=o.hint?`<span class="hint">${esc(o.hint)}</span>`:'',msg=`<span class="msg" id="${id}-m"></span>`;
- if(ty==='chips'||ty==='big'){
-  const ops=o.o.map((x,i)=>{const[v,a,b]=Array.isArray(x)?x:[x];return`<label><input type="radio" name="${id}" id="${id}-${i}" value="${esc(v)}"${S.v[id]===v?' checked':''}><span>${b?`<strong>${esc(a)}</strong><small>${esc(b)}</small>`:esc(v)}</span></label>`}).join('');
-  return`<div class="${cls}"${w} role="radiogroup" aria-label="${esc(lb||id)}">${lb?`<span class="lb">${esc(lb)}${req}</span>`:''}<div class="chips${ty==='big'?' big':''}">${ops}</div>${hint}${msg}</div>`;
- }
- let inp;
- const ph=o.ph?` placeholder="${esc(o.ph)}"`:'',ac=o.ac?` autocomplete="${o.ac}"`:'';
- if(ty==='select')inp=`<select id="${id}" name="${id}"><option value="">Selecione</option>${o.o.map(x=>`<option${S.v[id]===x?' selected':''}>${esc(x)}</option>`).join('')}</select>`;
- else if(ty==='textarea')inp=`<textarea id="${id}" name="${id}"${ph}>${val}</textarea>`;
- else{
-  const t={cpf:'text',cep:'text',money:'text',tel:'tel',email:'email',date:'date'}[ty]||'text';
-  const im={cpf:'numeric',cep:'numeric',money:'numeric',tel:'tel'}[ty]||o.im;
-  inp=`<input id="${id}" name="${id}" type="${t}"${im?` inputmode="${im}"`:''}${ph}${ac} value="${val}"${o.up?' style="text-transform:uppercase"':''}>`;
- }
- return`<div class="${cls}"${w}><label for="${id}">${esc(lb)}${req}</label>${inp}${hint}${msg}</div>`;
-}
-
-function render(){
- stepsEl.hidden=false;
- stepsEl.innerHTML=STEPS.map((s,i)=>`<button type="button" data-go="${i}" class="${i===S.step?'on':i<=S.max?'done':''}"${i>S.max?' disabled':''} aria-current="${i===S.step?'step':'false'}"><i></i><span>${s.k}</span></button>`).join('');
- const st=STEPS[S.step];
- const last=S.step===STEPS.length-1;
- form.innerHTML=`<h2>${st.t}</h2><p class="sub">${st.s}</p>`+(last?summary():`<div class="grid">${st.f.map(field).join('')}</div>`)+
-  `<div class="nav">${S.step?'<button type="button" class="back" id="back">Voltar</button>':''}${last?'':'<button type="submit" class="next">Continuar</button>'}</div>`;
- save();
-}
-
-function refresh(){ // mostra/esconde condicionais sem reconstruir
- for(const f of STEPS[S.step].f){const el=form.querySelector(`[data-id="${f[0]}"]`);if(el)el.hidden=!vis(f[3])}
-}
-
-const fmtDate=d=>{if(!/^\d{4}-\d\d-\d\d$/.test(d))return d;const[y,m,a]=d.split('-');return`${a}/${m}/${y}`};
-function rows(st){
- return st.f.filter(([id,,ty,o])=>!['sec','note'].includes(ty)&&vis(o)&&S.v[id]).map(([id,lb,ty])=>[lb||'Opção',ty==='date'?fmtDate(S.v[id]):ty==='text'&&id==='placa'?S.v[id].toUpperCase():S.v[id]]);
-}
-function text(){
- let t='*FICHA DE CADASTRO — GARDEN FLAMBOYANT*\n';
- STEPS.slice(0,-1).forEach(st=>{const r=rows(st);if(r.length)t+=`\n*${st.t.toUpperCase()}*\n`+r.map(([a,b])=>`${a}: ${b}`).join('\n')+'\n'});
- t+=`\n✔ Declaro que as informações são verdadeiras e autorizo a consulta cadastral para análise da locação.\nEnviado em ${new Date().toLocaleString('pt-BR')}`;
- return t;
-}
-function summary(){
- const secs=STEPS.slice(0,-1).map((st,i)=>{const r=rows(st);return`<section><h3>${st.t}<button type="button" data-go="${i}">Editar</button></h3><dl>${r.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')||'<dd>—</dd>'}</dl></section>`}).join('');
- const docs=['RG e CPF (ou CNH)','Comprovante de endereço atual','Comprovante de renda: 3 últimos holerites, extratos ou pró-labore'];
- if(casado(S.v))docs.push('RG/CPF do cônjuge e certidão de casamento');
- if(fiador(S.v))docs.push('Do fiador: RG/CPF, comprovante de renda e de endereço, e matrícula atualizada do imóvel');
- return`<div class="sum">${secs}
- <section><h3>Documentos para mandar depois</h3><ul class="docs">${docs.map(d=>`<li>${esc(d)}</li>`).join('')}</ul><p class="hint" style="font-size:13px;color:var(--mut);margin:8px 0 0">Pode mandar foto ou PDF na mesma conversa do WhatsApp.</p></section>
- <label class="check"><input type="checkbox" id="aceite"${S.v.aceite?' checked':''}><span>Declaro que as informações são verdadeiras e autorizo a consulta do meu CPF (e do fiador, se houver) em órgãos de proteção ao crédito, só para análise desta locação.</span></label>
- <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
- <button type="button" class="btn copy" id="copy">Copiar ficha</button>
- <p class="ok" id="ok" aria-live="polite"></p>
- <button type="button" class="btn copy" id="fim" hidden>Concluir e fechar</button></div>`;
-}
-
-function validate(){
- let first=null;
- for(const[id,,ty,o]of STEPS[S.step].f){
-  if(['sec','note'].includes(ty)||!vis(o))continue;
-  const e=check(id,ty,o),box=form.querySelector(`[data-id="${id}"]`);
-  box.classList.toggle('bad',!!e);box.querySelector('.msg').textContent=e;
-  if(e&&!first)first=box;
- }
- if(first){first.scrollIntoView({behavior:'smooth',block:'center'});first.querySelector('input,select,textarea')?.focus({preventScroll:true})}
- return!first;
-}
-function done(){
- S={step:0,v:{},max:0};try{localStorage.removeItem(KEY)}catch(_){}
- stepsEl.hidden=true;
- form.innerHTML=`<h2>Ficha enviada!</h2><p class="sub">Obrigado. Agora é só mandar os documentos na mesma conversa do WhatsApp.</p><p style="margin:0 0 22px">Seus dados foram apagados deste aparelho. Você já pode fechar esta página.</p><button type="button" class="btn back" id="nova" style="width:100%">Preencher outra ficha</button>`;
- scrollTo({top:0,behavior:'smooth'});
- try{window.close()}catch(_){}
-}
-function go(i){S.step=i;S.max=Math.max(S.max,i);render();scrollTo({top:0,behavior:'smooth'})}
-
-// ---------- eventos
-form.addEventListener('input',e=>{
- const el=e.target;if(!el.name&&el.id!=='aceite')return;
- if(el.id==='aceite'){S.v.aceite=el.checked;save();return}
- const def=STEPS[S.step].f.find(f=>f[0]===el.name);if(!def)return;
- const ty=def[2];
- if(M[ty]){const nv=M[ty](el.value);if(nv!==el.value){el.value=nv;try{el.setSelectionRange(nv.length,nv.length)}catch(_){}}}
- S.v[el.name]=el.value;
- const box=el.closest('.f');if(box?.classList.contains('bad')&&!check(el.name,ty,def[3])){box.classList.remove('bad')}
- refresh();save();
+class DCLogic { constructor() { this.props = {}; } setState(p) { Object.assign(this.state, typeof p === 'function' ? p(this.state) : p); render(); } }
+class Component extends DCLogic {
+state = { outro: false, cep: '', step: 0, reached: 0, bairro: '', min: 25, transp: '', rec: 0, slot: '', nome: '', email: '' };
+renderVals() {
+const s = this.state;
+const to = (n, extra) => () => this.setState(Object.assign({ step: n, reached: n === 99 ? s.reached : Math.max(s.reached, n) }, extra || {}));
+const bairros = [['Jardim Novo Mundo', 20], ['Jardim Guanabara', 30], ['Vila Nova', 25], ['Campinas', 35], ['Setor Central', 30], ['Parque Amazônia', 45], ['Aparecida de Goiânia', 55], ['Setor Pedro Ludovico', 35]]
+.map((b) => ({ label: b[0], pick: to(2, { bairro: b[0], min: b[1] }) }));
+const transportes = ['Ônibus', 'Moto ou carro', 'A pé ou bike'].map((t) => ({ label: t, pick: to(3, { transp: t }) }));
+const fator = s.transp === 'Moto ou carro' ? 0.5 : s.transp === 'A pé ou bike' ? 1.4 : 1;
+const slots = ['Amanhã, 10h', 'Amanhã, 14h', 'Quinta, 9h'].map((l) => ({ label: l, pick: to(10, { slot: l }) }));
+const marks = [3, 7, 9, 10];
+const names = ['Trajeto', 'Combina', 'Voz', 'Entrevista'];
+let done = 0;
+marks.forEach((m) => { if (s.reached >= m) done += 1; });
+const nodes = names.map((name, i) => {
+const isDone = i < done;
+const isNow = i === done;
+return { name: name, mark: isDone ? '✓' : String(i + 1), bg: isDone ? '#7A00E0' : '#FDFCF7', fg: isDone ? '#FFFFFF' : isNow ? '#7A00E0' : '#5F5A6B', bd: isDone || isNow ? '#7A00E0' : '#D5CFC2', lab: isDone || isNow ? '#1A1A1A' : '#5F5A6B' };
 });
-form.addEventListener('change',e=>{if(e.target.type==='radio'){S.v[e.target.name]=e.target.value;refresh();save()}});
-form.addEventListener('submit',e=>{e.preventDefault();if(validate())go(S.step+1)});
-document.addEventListener('click',e=>{
- const g=e.target.closest('[data-go]');if(g&&!g.disabled){go(+g.dataset.go);return}
- if(e.target.id==='back'){go(S.step-1);return}
- const ok=document.getElementById('ok');
- if(e.target.closest('#wa')){
-  if(!S.v.aceite){e.preventDefault();ok.style.color='var(--err)';ok.textContent='Marque a declaração acima para enviar.';return}
-  e.target.closest('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(text());
-  ok.style.color='';ok.textContent='Abrindo o WhatsApp… depois é só tocar em enviar.';
-  document.getElementById('fim').hidden=false;
- }
- if(e.target.id==='fim'){done();return}
- if(e.target.id==='nova'){render();return}
- if(e.target.id==='copy'){
-  if(!S.v.aceite){ok.style.color='var(--err)';ok.textContent='Marque a declaração acima primeiro.';return}
-  navigator.clipboard.writeText(text()).then(()=>{ok.style.color='';ok.textContent='Ficha copiada. Cole no WhatsApp ou no e-mail.';document.getElementById('fim').hidden=false},()=>{ok.style.color='var(--err)';ok.textContent='Não deu para copiar neste aparelho. Use o botão do WhatsApp.'});
- }
-});
-
-const h=window.claude?.hot;
-h?.snapshot?.(()=>S);
+const ok = s.nome.trim().length > 2 && /.+@.+\..+/.test(s.email);
+const primeiro = s.nome.trim().split(' ')[0] || '';
+return {
+s0: s.step === 0, s1: s.step === 1 && !s.outro, s1b: s.step === 1 && s.outro,
+abrirOutro: () => this.setState({ outro: true }), voltarLista: () => this.setState({ outro: false }),
+usarLocal: to(2, { bairro: 'sua casa', min: 30, outro: false }), usarCep: to(2, { bairro: 'sua casa', min: 30, outro: false }),
+cep: s.cep, setCep: (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 8); this.setState({ cep: d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d }); },
+cepCant: s.cep.replace(/\D/g, '').length !== 8, cepBg: s.cep.replace(/\D/g, '').length === 8 ? '#1A1A1A' : '#E3DED2', cepFg: s.cep.replace(/\D/g, '').length === 8 ? '#FFFFFF' : '#5F5A6B', s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, s5: s.step === 5, s6: s.step === 6, s7: s.step === 7, s8: s.step === 8, s9: s.step === 9, s10: s.step === 10, s11: s.step === 11, sOut: s.step === 99,
+nodes: nodes, trailW: Math.min(done, 3) * 25 + '%',
+bairros: bairros, transportes: transportes, slots: slots,
+bairro: s.bairro, transpLower: s.transp.toLowerCase(), tempo: Math.round(s.min * fator),
+chegada: (() => { const m = 900 + Math.round(s.min * fator); return Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0'); })(),
+start: to(1), go4: to(4), go5: to(5), go6: to(6), go7: to(7), go8: to(8), go9: to(9), go11: to(11), out: to(99),
+recIdle: s.rec === 0, recOn: s.rec === 1, recDone: s.rec === 2,
+recStart: () => this.setState({ rec: 1 }), recStop: () => this.setState({ rec: 2 }), recReset: () => this.setState({ rec: 0 }),
+slot: s.slot, nome: s.nome, email: s.email,
+setNome: (e) => this.setState({ nome: e.target.value }), setEmail: (e) => this.setState({ email: e.target.value }),
+cantSend: !ok, sendBg: ok ? '#7A00E0' : '#E3DED2', sendFg: ok ? '#FFFFFF' : '#5F5A6B',
+primeiroNome: primeiro.charAt(0).toUpperCase() + primeiro.slice(1),
+reset: () => this.setState({ outro: false, cep: '', step: 0, reached: 0, bairro: '', min: 25, transp: '', rec: 0, slot: '', nome: '', email: '' })
+};
+}
+}
+const WHOLE = /^\s*\{\{([^}]+)\}\}\s*$/, PART = /\{\{([^}]+)\}\}/g;
+function look(expr, scope) { expr = expr.trim(); if (expr === 'true') return true; if (expr === 'false') return false; return expr.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope); }
+function fill(s, scope) { return s.replace(PART, (m, p) => { const v = look(p, scope); return v == null ? '' : v; }); }
+function build(node, scope, out) {
+  if (node.nodeType === 3) { out.appendChild(document.createTextNode(fill(node.nodeValue, scope))); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.localName;
+  if (tag === 'sc-if') { const m = WHOLE.exec(node.getAttribute('value') || ''); if (m && look(m[1], scope)) node.childNodes.forEach((c) => build(c, scope, out)); return; }
+  if (tag === 'sc-for') { const list = look(WHOLE.exec(node.getAttribute('list'))[1], scope) || []; const as = node.getAttribute('as'); list.forEach((it, i) => { const s = Object.create(scope); s[as] = it; s.$index = i; node.childNodes.forEach((c) => build(c, s, out)); }); return; }
+  const el = document.createElementNS(node.namespaceURI, tag);
+  for (const a of Array.from(node.attributes)) {
+    if (a.name.indexOf('hint-') === 0) continue;
+    const m = WHOLE.exec(a.value);
+    if (m) {
+      const v = look(m[1], scope);
+      if (a.name.indexOf('on') === 0) { if (typeof v === 'function') el.addEventListener(a.name === 'onchange' ? 'input' : a.name.slice(2), v); }
+      else if (a.name === 'value') el.value = v == null ? '' : v;
+      else if (a.name === 'disabled') el.disabled = !!v;
+      else if (v != null) el.setAttribute(a.name, v);
+    } else el.setAttribute(a.name, fill(a.value, scope));
+  }
+  node.childNodes.forEach((c) => build(c, scope, el));
+  out.appendChild(el);
+}
+const logic = new Component();
+const app = document.getElementById('app');
+const tpl = document.getElementById('tpl');
+let lastStep = null;
+function render() {
+  const act = document.activeElement, id = act && act.id, pos = act && act.selectionStart;
+  const frag = document.createDocumentFragment();
+  tpl.content.childNodes.forEach((c) => build(c, logic.renderVals(), frag));
+  app.replaceChildren(frag);
+  if (id) { const el = document.getElementById(id); if (el) { el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} } }
+  if (logic.state.step !== lastStep) { lastStep = logic.state.step; window.scrollTo(0, 0); }
+}
 render();
-h?.ready?.(d=>{if(d&&d.v){S=d;render()}});
-}
 </script>
 </body>
 </html>
