@@ -74,7 +74,7 @@ button,input{font-family:inherit}
 </sc-if>
 
 <sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
-<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 1 de 6</div>
+<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 1 de 7</div>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Em qual bairro você mora?</h1>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
 <sc-for list="{{ bairros }}" as="b" hint-placeholder-count="8">
@@ -88,7 +88,7 @@ button,input{font-family:inherit}
 </sc-if>
 
 <sc-if value="{{ s1b }}" hint-placeholder-val="{{ false }}">
-<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 1 de 6</div>
+<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 1 de 7</div>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Onde você mora?</h1>
 <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #45414F">Usamos só para calcular seu trajeto até o trabalho.</p>
 <button type="button" onClick="{{ usarLocal }}" style="min-height: 64px; padding: 10px 16px; display: flex; align-items: center; gap: 12px; text-align: left; border: 0; border-radius: 16px; background: #7A00E0; color: #FFFFFF; cursor: pointer">
@@ -106,7 +106,7 @@ button,input{font-family:inherit}
 </sc-if>
 
 <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
-<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 2 de 6</div>
+<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 2 de 7</div>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Como você vem para o trabalho?</h1>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{ transportes }}" as="t" hint-placeholder-count="3">
@@ -128,7 +128,7 @@ button,input{font-family:inherit}
 </sc-if>
 
 <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
-<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 3 de 6</div>
+<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 3 de 7</div>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Você consegue trabalhar de segunda a sábado, das 9h às 15h?</h1>
 <p style="margin: 0; font-size: 15px; color: #5F5A6B">Com folga rotativa.</p>
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -138,7 +138,7 @@ button,input{font-family:inherit}
 </sc-if>
 
 <sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
-<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 4 de 6</div>
+<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 4 de 7</div>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Salário + comissão, em média R$ 2.500 por mês. Atende você?</h1>
 <p style="margin: 0; font-size: 15px; color: #5F5A6B">Quem vende mais, ganha mais.</p>
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -148,13 +148,25 @@ button,input{font-family:inherit}
 </sc-if>
 
 <sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}">
-<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 5 de 6</div>
+<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 5 de 7</div>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Quando você pode começar?</h1>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<button type="button" class="opt" onClick="{{ go7 }}" style="height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer">Já</button>
-<button type="button" class="opt" onClick="{{ go7 }}" style="height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer">Em 15 dias</button>
-<button type="button" class="opt" onClick="{{ go7 }}" style="height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer">Em 30 dias</button>
+<button type="button" class="opt" onClick="{{ go65 }}" style="height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer">Já</button>
+<button type="button" class="opt" onClick="{{ go65 }}" style="height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer">Em 15 dias</button>
+<button type="button" class="opt" onClick="{{ go65 }}" style="height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer">Em 30 dias</button>
 </div>
+</sc-if>
+
+<sc-if value="{{ s65 }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; font-weight: 600; color: #7A00E0">Pergunta 6 de 7 · feita pela empresa</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Você já trabalhou atendendo clientes?</h1>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ empresaOps }}" as="o" hint-placeholder-count="3">
+<button type="button" class="opt" onClick="{{ o.pick }}" style="height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer">{{ o.label }}</button>
+</sc-for>
+</div>
+<div style="flex-grow: 1"></div>
+<div style="border: 1px dashed #A8A193; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.4; color: #5F5A6B">Demonstração: esta pergunta e as respostas são escritas pela empresa que contratou o Contrate+.</div>
 </sc-if>
 
 <sc-if value="{{ s7 }}" hint-placeholder-val="{{ false }}">
@@ -168,7 +180,7 @@ button,input{font-family:inherit}
 </sc-if>
 
 <sc-if value="{{ s8 }}" hint-placeholder-val="{{ false }}">
-<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 6 de 6</div>
+<div style="font-size: 13px; font-weight: 600; color: #5F5A6B">Pergunta 7 de 7</div>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Conta do seu último trabalho.</h1>
 <p style="margin: 0; font-size: 16px; line-height: 1.45; color: #45414F">O que você fazia, quanto tempo ficou e por que saiu. Nunca trabalhou? Conta o que você faz hoje. Uns 30 segundos.</p>
 <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
@@ -189,9 +201,46 @@ button,input{font-family:inherit}
 <svg role="img" aria-label="Áudio gravado" width="250" height="28" viewBox="0 0 250 28" fill="none" stroke="#7A00E0" stroke-width="4" stroke-linecap="round"><path d="M4 11v6M16 7v14M28 3v22M40 9v10M52 5v18M64 11v6M76 4v20M88 8v12M100 2v24M112 7v14M124 11v6M136 5v18M148 9v10M160 3v22M172 8v12M184 11v6M196 6v16M208 9v10M220 12v4M232 8v12M244 11v6"/></svg>
 <div style="font-size: 14px; color: #45414F">0:28</div>
 </div>
-<button type="button" onClick="{{ go9 }}" style="align-self: stretch; height: 60px; border: 0; border-radius: 16px; background: #7A00E0; color: #FFFFFF; font-size: 18px; font-weight: 700; cursor: pointer">Enviar áudio</button>
+<button type="button" onClick="{{ goCad }}" style="align-self: stretch; height: 60px; border: 0; border-radius: 16px; background: #7A00E0; color: #FFFFFF; font-size: 18px; font-weight: 700; cursor: pointer">Enviar áudio</button>
 <button type="button" onClick="{{ recReset }}" style="height: 44px; border: 0; background: transparent; color: #45414F; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: underline">Gravar de novo</button>
 </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ s85 }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; font-weight: 600; color: #7A00E0">Falta pouco para a entrevista</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15">Seu cadastro para a entrevista</h1>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="nome" style="font-size: 14px; font-weight: 600; color: #45414F">Nome completo</label>
+<input id="nome" type="text" autocomplete="name" value="{{ nome }}" onChange="{{ setNome }}" style="height: 52px; box-sizing: border-box; padding: 0 14px; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; width: 100%">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="email" style="font-size: 14px; font-weight: 600; color: #45414F">E-mail</label>
+<input id="email" type="text" inputmode="email" autocapitalize="off" autocomplete="email" value="{{ email }}" onChange="{{ setEmail }}" style="height: 52px; box-sizing: border-box; padding: 0 14px; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; width: 100%">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="cpf" style="font-size: 14px; font-weight: 600; color: #45414F">CPF</label>
+<input id="cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" value="{{ cpf }}" onChange="{{ setCpf }}" style="height: 52px; box-sizing: border-box; padding: 0 14px; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; width: 100%">
+</div>
+</div>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.45; color: #45414F">Antes de liberar os horários, a empresa confere seu cadastro pelo CPF em [BASE CONSULTADA]. Seus dados são usados só neste processo seletivo.</p>
+<div style="border: 1px dashed #A8A193; border-radius: 12px; padding: 8px 10px 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<div style="font-size: 12.5px; line-height: 1.35; color: #5F5A6B">Demonstração<br>A API responde:</div>
+<div style="display: flex; gap: 6px">
+<button type="button" aria-pressed="{{ apiIsSim }}" onClick="{{ apiSim }}" style="min-height: 44px; min-width: 60px; border: 1px solid #D5CFC2; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; background: {{ simBg }}; color: {{ simFg }}">Sim</button>
+<button type="button" aria-pressed="{{ apiIsNao }}" onClick="{{ apiNao }}" style="min-height: 44px; min-width: 60px; border: 1px solid #D5CFC2; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; background: {{ naoBg }}; color: {{ naoFg }}">Não</button>
+</div>
+</div>
+<div style="flex-grow: 1"></div>
+<button type="button" disabled="{{ cadCant }}" onClick="{{ consultar }}" style="height: 60px; border: 0; border-radius: 16px; background: {{ cadBg }}; color: {{ cadFg }}; font-size: 17px; font-weight: 700; cursor: pointer">Autorizo a consulta e continuar</button>
+</sc-if>
+
+<sc-if value="{{ s85b }}" hint-placeholder-val="{{ false }}">
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center">
+<div class="pulse" aria-hidden="true" style="width: 84px; height: 84px; border-radius: 50%; background: #7A00E0"></div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15">Conferindo seu cadastro</div>
+<div style="font-size: 16px; color: #45414F">Leva só alguns segundos.</div>
 </div>
 </sc-if>
 
@@ -207,21 +256,6 @@ button,input{font-family:inherit}
 <button type="button" class="opt" onClick="{{ sl.pick }}" style="display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 18px; text-align: left; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px; font-weight: 600; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A00E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span style="flex-grow: 1">{{ sl.label }}</span><span style="font-size: 14px; font-weight: 700; color: #7A00E0">Agendar</span></button>
 </sc-for>
 </div>
-</sc-if>
-
-<sc-if value="{{ s10 }}" hint-placeholder-val="{{ false }}">
-<div style="font-size: 13px; font-weight: 600; color: #7A00E0">Entrevista reservada: {{ slot }}</div>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Em nome de quem fica a entrevista?</h1>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="nome" style="font-size: 14px; font-weight: 600; color: #45414F">Nome completo</label>
-<input id="nome" type="text" autocomplete="name" value="{{ nome }}" onChange="{{ setNome }}" style="height: 56px; box-sizing: border-box; padding: 0 16px; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px">
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="email" style="font-size: 14px; font-weight: 600; color: #45414F">E-mail</label>
-<input id="email" type="text" inputmode="email" autocapitalize="off" autocomplete="email" value="{{ email }}" onChange="{{ setEmail }}" style="height: 56px; box-sizing: border-box; padding: 0 16px; border: 1px solid #D5CFC2; border-radius: 14px; background: #FFFFFF; color: #1A1A1A; font-size: 17px">
-</div>
-<div style="flex-grow: 1"></div>
-<button type="button" disabled="{{ cantSend }}" onClick="{{ go11 }}" style="height: 60px; border: 0; border-radius: 16px; background: {{ sendBg }}; color: {{ sendFg }}; font-size: 18px; font-weight: 700; cursor: pointer">Confirmar entrevista</button>
 </sc-if>
 
 <sc-if value="{{ s11 }}" hint-placeholder-val="{{ false }}">
@@ -240,6 +274,31 @@ button,input{font-family:inherit}
 <button type="button" onClick="{{ reset }}" style="height: 44px; border: 0; background: transparent; color: #5F5A6B; font-size: 14px; cursor: pointer; text-decoration: underline">Recomeçar o protótipo</button>
 </sc-if>
 
+<sc-if value="{{ sNeg }}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="background: #7A00E0; color: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px">CADASTRO RECEBIDO</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.1">Tudo certo, {{ primeiroNome }}! Recebemos seus dados.</div>
+<div style="font-size: 15.5px; line-height: 1.45">Seu cadastro e seu áudio já estão com a empresa. Se o seu perfil avançar nesta vaga, ela entra em contato com você. Se não chamar em 7 dias, é porque a vaga seguiu com outros perfis.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.2">Quer mais chances de ser chamado?</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.45; color: #45414F">Outras empresas buscam candidatos como você. Podemos compartilhar seu cadastro com elas?</p>
+</div>
+<button type="button" onClick="{{ shareSim }}" style="height: 60px; border: 0; border-radius: 16px; background: #7A00E0; color: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer">Sim, pode compartilhar</button>
+<button type="button" onClick="{{ shareNao }}" style="height: 56px; border: 1px solid #D5CFC2; border-radius: 16px; background: transparent; color: #1A1A1A; font-size: 16px; font-weight: 600; cursor: pointer">Agora não</button>
+<p style="margin: 0; font-size: 13.5px; color: #5F5A6B">Você pode mudar de ideia quando quiser.</p>
+</sc-if>
+
+<sc-if value="{{ sNegDone }}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="background: #7A00E0; color: #FFFFFF; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px">COMBINADO</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1">Boa sorte, {{ primeiroNome }}!</div>
+<div style="font-size: 16px; line-height: 1.45">{{ shareMsg }}</div>
+</div>
+<div style="flex-grow: 1"></div>
+<button type="button" onClick="{{ reset }}" style="height: 44px; border: 0; background: transparent; color: #5F5A6B; font-size: 14px; cursor: pointer; text-decoration: underline">Recomeçar o protótipo</button>
+</sc-if>
+
 <sc-if value="{{ sOut }}" hint-placeholder-val="{{ false }}">
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Essa vaga não encaixa com você agora.</h1>
 <p style="margin: 0; font-size: 17px; line-height: 1.45; color: #45414F">Sem problema. Suas respostas ficam guardadas e a gente te mostra vagas com outro horário ou outra faixa de salário.</p>
@@ -254,7 +313,7 @@ button,input{font-family:inherit}
 <script>
 class DCLogic { constructor() { this.props = {}; } setState(p) { Object.assign(this.state, typeof p === 'function' ? p(this.state) : p); render(); } }
 class Component extends DCLogic {
-state = { outro: false, cep: '', step: 0, reached: 0, bairro: '', min: 25, transp: '', rec: 0, slot: '', nome: '', email: '' };
+state = { empresa: '', api: 'sim', cpf: '', nasc: '', chk: 0, share: '', outro: false, cep: '', step: 0, reached: 0, bairro: '', min: 25, transp: '', rec: 0, slot: '', nome: '', email: '' };
 renderVals() {
 const s = this.state;
 const to = (n, extra) => () => this.setState(Object.assign({ step: n, reached: n === 99 ? s.reached : Math.max(s.reached, n) }, extra || {}));
@@ -262,8 +321,8 @@ const bairros = [['Jardim Novo Mundo', 20], ['Jardim Guanabara', 30], ['Vila Nov
 .map((b) => ({ label: b[0], pick: to(2, { bairro: b[0], min: b[1] }) }));
 const transportes = ['Ônibus', 'Moto ou carro', 'A pé ou bike'].map((t) => ({ label: t, pick: to(3, { transp: t }) }));
 const fator = s.transp === 'Moto ou carro' ? 0.5 : s.transp === 'A pé ou bike' ? 1.4 : 1;
-const slots = ['Amanhã, 10h', 'Amanhã, 14h', 'Quinta, 9h'].map((l) => ({ label: l, pick: to(10, { slot: l }) }));
-const marks = [3, 7, 9, 10];
+const slots = ['Amanhã, 10h', 'Amanhã, 14h', 'Quinta, 9h'].map((l) => ({ label: l, pick: to(11, { slot: l }) }));
+const marks = [3, 7, 8.5, 11];
 const names = ['Trajeto', 'Combina', 'Voz', 'Entrevista'];
 let done = 0;
 marks.forEach((m) => { if (s.reached >= m) done += 1; });
@@ -273,13 +332,24 @@ const isNow = i === done;
 return { name: name, mark: isDone ? '✓' : String(i + 1), bg: isDone ? '#7A00E0' : '#FDFCF7', fg: isDone ? '#FFFFFF' : isNow ? '#7A00E0' : '#5F5A6B', bd: isDone || isNow ? '#7A00E0' : '#D5CFC2', lab: isDone || isNow ? '#1A1A1A' : '#5F5A6B' };
 });
 const ok = s.nome.trim().length > 2 && /.+@.+\..+/.test(s.email);
+const cadOk = ok && s.cpf.replace(/\D/g, '').length === 11;
 const primeiro = s.nome.trim().split(' ')[0] || '';
 return {
 s0: s.step === 0, s1: s.step === 1 && !s.outro, s1b: s.step === 1 && s.outro,
 abrirOutro: () => this.setState({ outro: true }), voltarLista: () => this.setState({ outro: false }),
 usarLocal: to(2, { bairro: 'sua casa', min: 30, outro: false }), usarCep: to(2, { bairro: 'sua casa', min: 30, outro: false }),
 cep: s.cep, setCep: (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 8); this.setState({ cep: d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d }); },
-cepCant: s.cep.replace(/\D/g, '').length !== 8, cepBg: s.cep.replace(/\D/g, '').length === 8 ? '#1A1A1A' : '#E3DED2', cepFg: s.cep.replace(/\D/g, '').length === 8 ? '#FFFFFF' : '#5F5A6B', s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, s5: s.step === 5, s6: s.step === 6, s7: s.step === 7, s8: s.step === 8, s9: s.step === 9, s10: s.step === 10, s11: s.step === 11, sOut: s.step === 99,
+cepCant: s.cep.replace(/\D/g, '').length !== 8, cepBg: s.cep.replace(/\D/g, '').length === 8 ? '#1A1A1A' : '#E3DED2', cepFg: s.cep.replace(/\D/g, '').length === 8 ? '#FFFFFF' : '#5F5A6B', s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, s5: s.step === 5, s6: s.step === 6, s7: s.step === 7, s8: s.step === 8, s9: s.step === 9, s85: s.step === 8.5 && s.chk === 0, s85b: s.step === 8.5 && s.chk === 1, sNeg: s.step === 98 && s.share === '', sNegDone: s.step === 98 && s.share !== '',
+goCad: to(8.5), s65: s.step === 6.5, go65: to(6.5),
+empresaOps: ['Sim, por telefone', 'Sim, pessoalmente', 'Ainda não'].map((l) => ({ label: l, pick: to(7, { empresa: l }) })),
+cpf: s.cpf,
+apiIsSim: s.api === 'sim', apiIsNao: s.api === 'nao', apiSim: () => this.setState({ api: 'sim' }), apiNao: () => this.setState({ api: 'nao' }),
+simBg: s.api === 'sim' ? '#1A1A1A' : '#FFFFFF', simFg: s.api === 'sim' ? '#FFFFFF' : '#1A1A1A', naoBg: s.api === 'nao' ? '#1A1A1A' : '#FFFFFF', naoFg: s.api === 'nao' ? '#FFFFFF' : '#1A1A1A',
+setCpf: (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 11); this.setState({ cpf: d.replace(/^(\d{3})(\d)/, '$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/, '.$1-$2') }); },
+cadCant: !cadOk, cadBg: cadOk ? '#7A00E0' : '#E3DED2', cadFg: cadOk ? '#FFFFFF' : '#5F5A6B',
+consultar: () => { this.setState({ chk: 1 }); setTimeout(() => { const st = this.state; const neg = st.api === 'nao'; this.setState(neg ? { step: 98, chk: 0 } : { step: 9, chk: 0, reached: Math.max(st.reached, 9) }); }, 1800); },
+shareSim: () => this.setState({ share: 'sim' }), shareNao: () => this.setState({ share: 'nao' }),
+shareMsg: s.share === 'sim' ? 'Seu cadastro fica disponível para outras empresas que buscam o seu perfil. Quando uma delas se interessar, você recebe o contato.' : 'Seu cadastro fica só com esta empresa. Se quiser compartilhar depois, é só avisar.', s11: s.step === 11, sOut: s.step === 99,
 nodes: nodes, trailW: Math.min(done, 3) * 25 + '%',
 bairros: bairros, transportes: transportes, slots: slots,
 bairro: s.bairro, transpLower: s.transp.toLowerCase(), tempo: Math.round(s.min * fator),
@@ -291,7 +361,7 @@ slot: s.slot, nome: s.nome, email: s.email,
 setNome: (e) => this.setState({ nome: e.target.value }), setEmail: (e) => this.setState({ email: e.target.value }),
 cantSend: !ok, sendBg: ok ? '#7A00E0' : '#E3DED2', sendFg: ok ? '#FFFFFF' : '#5F5A6B',
 primeiroNome: primeiro.charAt(0).toUpperCase() + primeiro.slice(1),
-reset: () => this.setState({ outro: false, cep: '', step: 0, reached: 0, bairro: '', min: 25, transp: '', rec: 0, slot: '', nome: '', email: '' })
+reset: () => this.setState({ api: 'sim', cpf: '', nasc: '', chk: 0, share: '', outro: false, cep: '', step: 0, reached: 0, bairro: '', min: 25, transp: '', rec: 0, slot: '', nome: '', email: '' })
 };
 }
 }
